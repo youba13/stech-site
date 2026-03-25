@@ -1,0 +1,1828 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Institut S Tech - Ausbildung Programme</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-orange: #FF6B00;
+            --primary-black: #000000;
+            --primary-white: #FFFFFF;
+            --gray-50: #F9FAFB;
+            --gray-100: #F3F4F6;
+            --gray-200: #E5E7EB;
+            --gray-600: #4B5563;
+            --gray-700: #374151;
+            --gray-800: #1F2937;
+            --gray-900: #111827;
+            --purple-600: #9333EA;
+            --purple-900: #581C87;
+            --blue-500: #3B82F6;
+            --green-500: #10B981;
+            --orange-100: #FFEDD5;
+            --orange-600: #EA580C;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: var(--gray-900);
+            background: var(--primary-white);
+            scroll-behavior: smooth;
+        }
+
+        /* Top Navigation Bar */
+        .top-navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 2000;
+            background: var(--primary-white);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .top-navbar.hidden {
+            transform: translateY(-100%);
+        }
+
+        .top-navbar-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0.75rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .navbar-brand {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .back-home-btn {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            background: var(--gray-100);
+            color: var(--gray-700);
+            text-decoration: none;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            transition: all 0.3s;
+            font-size: 0.875rem;
+        }
+
+        .back-home-btn:hover {
+            background: var(--gray-200);
+            transform: translateX(-3px);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary-orange);
+        }
+
+        .section-nav {
+            display: flex;
+            gap: 0.5rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .section-nav-link {
+            padding: 0.5rem 1rem;
+            text-decoration: none;
+            color: var(--gray-700);
+            font-weight: 500;
+            font-size: 0.875rem;
+            border-radius: 0.5rem;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .section-nav-link:hover {
+            background: var(--orange-100);
+            color: var(--primary-orange);
+        }
+
+        .section-nav-link.active {
+            background: var(--primary-orange);
+            color: white;
+        }
+
+        .language-selector {
+            position: relative;
+        }
+
+        .language-toggle {
+            background: var(--primary-orange);
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            font-weight: 600;
+            transition: transform 0.2s, box-shadow 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.875rem;
+        }
+
+        .language-toggle:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 15px rgba(255, 107, 0, 0.3);
+        }
+
+        .language-dropdown {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            margin-top: 0.5rem;
+            background: white;
+            border-radius: 0.5rem;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+            padding: 0.5rem;
+            display: none;
+            min-width: 150px;
+        }
+
+        .language-dropdown.active {
+            display: block;
+        }
+
+        .language-option {
+            padding: 0.75rem 1rem;
+            cursor: pointer;
+            border-radius: 0.375rem;
+            transition: background 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 500;
+            color: var(--gray-700);
+        }
+
+        .language-option:hover {
+            background: var(--gray-100);
+        }
+
+        .language-option.active {
+            background: var(--orange-100);
+            color: var(--primary-orange);
+        }
+
+        .flag-icon {
+            font-size: 1.25rem;
+        }
+
+        /* Mobile Menu Toggle */
+        .mobile-menu-toggle {
+            display: none;
+            background: var(--primary-orange);
+            color: white;
+            border: none;
+            padding: 0.5rem;
+            border-radius: 0.5rem;
+            cursor: pointer;
+        }
+
+        .mobile-menu-toggle svg {
+            width: 1.5rem;
+            height: 1.5rem;
+        }
+
+        /* Scroll to Top Button */
+        .scroll-to-top {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            width: 3rem;
+            height: 3rem;
+            background: var(--primary-orange);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 15px rgba(255, 107, 0, 0.4);
+            transition: all 0.3s;
+            z-index: 1000;
+        }
+
+        .scroll-to-top:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 20px rgba(255, 107, 0, 0.5);
+        }
+
+        .scroll-to-top.visible {
+            display: flex;
+        }
+
+        .scroll-to-top svg {
+            width: 1.5rem;
+            height: 1.5rem;
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            min-height: 600px;
+            background: linear-gradient(135deg, var(--gray-900) 0%, var(--purple-900) 50%, #C2410C 100%);
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            padding: 8rem 2rem 4rem;
+            margin-top: 60px;
+        }
+
+        .hero-bg-image {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.5;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.7), rgba(0,0,0,0.4));
+            z-index: 1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 10;
+            max-width: 1280px;
+            margin: 0 auto;
+            color: white;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 0.75rem 1.5rem;
+            border-radius: 2rem;
+            margin-bottom: 1.5rem;
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: bold;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+            animation: fadeInUp 0.6s ease-out 0.2s both;
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            color: var(--gray-200);
+            margin-bottom: 2rem;
+            max-width: 800px;
+            animation: fadeInUp 0.6s ease-out 0.4s both;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            animation: fadeInUp 0.6s ease-out 0.6s both;
+        }
+
+        .btn-primary, .btn-secondary {
+            padding: 1rem 2rem;
+            border-radius: 0.75rem;
+            font-weight: bold;
+            font-size: 1.125rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+            border: none;
+        }
+
+        .btn-primary {
+            background: var(--primary-orange);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(255, 107, 0, 0.4);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(10px);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+
+        /* Statistics Section */
+        .statistics {
+            background: linear-gradient(to right, var(--primary-orange), var(--orange-600));
+            padding: 4rem 2rem;
+        }
+
+        .statistics-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            text-align: center;
+            color: white;
+        }
+
+        .stat-item {
+            animation: slideUp 0.6s ease-out both;
+        }
+
+        .stat-item:nth-child(2) { animation-delay: 0.1s; }
+        .stat-item:nth-child(3) { animation-delay: 0.2s; }
+
+        .stat-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 1.25rem;
+            color: var(--orange-100);
+        }
+
+        /* Steps Section */
+        .steps-section {
+            padding: 4rem 2rem;
+            background: linear-gradient(to bottom, var(--gray-50), white);
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 4rem;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+            color: var(--gray-900);
+        }
+
+        .section-header p {
+            font-size: 1.25rem;
+            color: var(--gray-600);
+        }
+
+        .steps-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .timeline {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(to bottom, var(--primary-orange), var(--orange-600));
+        }
+
+        .step {
+            display: flex;
+            margin-bottom: 6rem;
+            position: relative;
+            opacity: 0;
+            animation: slideUp 0.6s ease-out forwards;
+        }
+
+        .step:nth-child(1) { animation-delay: 0.1s; }
+        .step:nth-child(2) { animation-delay: 0.2s; }
+        .step:nth-child(3) { animation-delay: 0.3s; }
+        .step:nth-child(4) { animation-delay: 0.4s; }
+        .step:nth-child(5) { animation-delay: 0.5s; }
+        .step:nth-child(6) { animation-delay: 0.6s; }
+        .step:nth-child(7) { animation-delay: 0.7s; }
+
+        .step:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+
+        .step-number {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4rem;
+            height: 4rem;
+            background: var(--primary-orange);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            box-shadow: 0 4px 15px rgba(255, 107, 0, 0.4);
+            z-index: 10;
+        }
+
+        .step-content {
+            width: 45%;
+            background: white;
+            padding: 2rem;
+            border-radius: 1rem;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            border: 2px solid transparent;
+            transition: all 0.3s;
+        }
+
+        .step-content:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary-orange);
+            box-shadow: 0 10px 30px rgba(255, 107, 0, 0.2);
+        }
+
+        .step:nth-child(odd) .step-content {
+            margin-right: auto;
+            padding-right: 3rem;
+        }
+
+        .step:nth-child(even) .step-content {
+            margin-left: auto;
+            padding-left: 3rem;
+        }
+
+        .step-header {
+            display: flex;
+            align-items: start;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .step-icon {
+            padding: 0.75rem;
+            background: var(--orange-100);
+            border-radius: 0.75rem;
+            flex-shrink: 0;
+        }
+
+        .step-icon svg {
+            width: 2rem;
+            height: 2rem;
+            color: var(--primary-orange);
+            display: block;
+        }
+
+        .step-title {
+            flex: 1;
+        }
+
+        .step-title h3 {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .step-duration {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            background: var(--gray-100);
+            color: var(--gray-600);
+            border-radius: 1rem;
+            font-size: 0.875rem;
+            font-weight: 500;
+        }
+
+        .step-description {
+            color: var(--gray-600);
+            margin-bottom: 1rem;
+            line-height: 1.6;
+        }
+
+        .step-requirements {
+            margin-top: 1rem;
+        }
+
+        .step-requirements h4 {
+            font-weight: 600;
+            color: var(--gray-800);
+            margin-bottom: 0.5rem;
+        }
+
+        .requirement-item {
+            display: flex;
+            align-items: start;
+            gap: 0.5rem;
+            margin-bottom: 0.5rem;
+            font-size: 0.875rem;
+            color: var(--gray-700);
+        }
+
+        .check-icon {
+            color: var(--green-500);
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        /* Teachers Section */
+        .teachers-section {
+            padding: 5rem 2rem;
+            background: linear-gradient(to bottom, white, var(--gray-50));
+        }
+
+        .teachers-grid {
+            max-width: 1280px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+
+        .teacher-card {
+            background: white;
+            border-radius: 1rem;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s;
+            opacity: 0;
+            animation: fadeInUp 0.6s ease-out forwards;
+        }
+
+        .teacher-card:nth-child(1) { animation-delay: 0.1s; }
+        .teacher-card:nth-child(2) { animation-delay: 0.2s; }
+        .teacher-card:nth-child(3) { animation-delay: 0.3s; }
+
+        .teacher-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .teacher-image {
+            position: relative;
+            height: 320px;
+            background: linear-gradient(135deg, var(--orange-100), #FED7AA);
+            overflow: hidden;
+        }
+
+        .teacher-image::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.7), rgba(0,0,0,0.2) 60%, transparent);
+        }
+
+        .teacher-photo {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.7s;
+        }
+
+        .teacher-card:hover .teacher-photo {
+            transform: scale(1.1);
+        }
+
+        .teacher-name-overlay {
+            position: absolute;
+            bottom: 1.5rem;
+            left: 1.5rem;
+            right: 1.5rem;
+            color: white;
+            z-index: 10;
+        }
+
+        .teacher-name-overlay h3 {
+            font-size: 1.875rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .teacher-name-overlay p {
+            color: var(--orange-100);
+            font-size: 1.125rem;
+            font-weight: 500;
+        }
+
+        .teacher-info {
+            padding: 2rem;
+        }
+
+        .experience-badge {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            background: var(--orange-100);
+            border-radius: 0.5rem;
+            width: fit-content;
+            margin-bottom: 1.5rem;
+        }
+
+        .experience-badge svg {
+            width: 1.25rem;
+            height: 1.25rem;
+            color: var(--primary-orange);
+        }
+
+        .teacher-bio {
+            color: var(--gray-600);
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+
+        .languages-section, .certifications {
+            margin-bottom: 1.5rem;
+        }
+
+        .languages-section h4, .certifications h4 {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 600;
+            color: var(--gray-800);
+            margin-bottom: 0.75rem;
+        }
+
+        .languages-section svg, .certifications svg {
+            width: 1.25rem;
+            height: 1.25rem;
+            color: var(--primary-orange);
+        }
+
+        .language-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .language-tag {
+            padding: 0.25rem 0.75rem;
+            background: #DBEAFE;
+            color: #1E40AF;
+            border-radius: 1rem;
+            font-size: 0.875rem;
+            font-weight: 500;
+        }
+
+        .certification-item {
+            display: flex;
+            align-items: start;
+            gap: 0.5rem;
+            margin-bottom: 0.5rem;
+            font-size: 0.875rem;
+            color: var(--gray-600);
+        }
+
+        /* Coordinator Section */
+        .coordinator-section {
+            padding: 5rem 2rem;
+            background: var(--gray-50);
+        }
+
+        .coordinator-card {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: linear-gradient(135deg, #FAF5FF, white, #FFF7ED);
+            border-radius: 1.5rem;
+            overflow: hidden;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+            border: 2px solid var(--primary-orange);
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .coordinator-header {
+            position: relative;
+            height: 200px;
+            background: linear-gradient(to right, var(--purple-600), var(--primary-orange), var(--orange-600));
+        }
+
+        .coordinator-header::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.2);
+        }
+
+        .coordinator-header-content {
+            position: relative;
+            z-index: 10;
+            padding: 1.5rem;
+            color: white;
+        }
+
+        .coordinator-header-content h2 {
+            font-size: 2rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .coordinator-body {
+            position: relative;
+            padding: 2rem;
+            padding-top: 0;
+        }
+
+        .coordinator-photo-wrapper {
+            display: flex;
+            justify-content: center;
+            margin-top: -5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .coordinator-photo-container {
+            position: relative;
+            transition: transform 0.3s;
+        }
+
+        .coordinator-photo-container:hover {
+            transform: scale(1.05) rotate(2deg);
+        }
+
+        .coordinator-photo {
+            width: 160px;
+            height: 160px;
+            border-radius: 50%;
+            border: 8px solid white;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            object-fit: cover;
+            background: var(--gray-200);
+        }
+
+        .coordinator-badge {
+            position: absolute;
+            bottom: -0.5rem;
+            right: -0.5rem;
+            background: var(--primary-orange);
+            color: white;
+            padding: 0.75rem;
+            border-radius: 50%;
+            box-shadow: 0 4px 15px rgba(255, 107, 0, 0.4);
+        }
+
+        .coordinator-badge svg {
+            width: 1.5rem;
+            height: 1.5rem;
+            display: block;
+        }
+
+        .coordinator-name {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .coordinator-name h3 {
+            font-size: 2rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .coordinator-position {
+            font-size: 1.25rem;
+            color: var(--purple-600);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .coordinator-location {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            color: var(--gray-600);
+        }
+
+        .coordinator-location svg {
+            width: 1.125rem;
+            height: 1.125rem;
+            color: var(--primary-orange);
+        }
+
+        .coordinator-bio {
+            background: rgba(255, 255, 255, 0.7);
+            padding: 1.5rem;
+            border-radius: 1rem;
+            margin-bottom: 2rem;
+            text-align: center;
+            color: var(--gray-700);
+            line-height: 1.6;
+        }
+
+        .responsibilities-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 0.75rem;
+            margin-bottom: 2rem;
+        }
+
+        .responsibilities-grid h4 {
+            grid-column: 1 / -1;
+            text-align: center;
+            font-size: 1.25rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .responsibility-item {
+            display: flex;
+            align-items: start;
+            gap: 0.75rem;
+            background: white;
+            padding: 1rem;
+            border-radius: 0.75rem;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+        }
+
+        .bullet {
+            width: 0.5rem;
+            height: 0.5rem;
+            background: var(--primary-orange);
+            border-radius: 50%;
+            margin-top: 0.5rem;
+            flex-shrink: 0;
+        }
+
+        .contact-section {
+            background: linear-gradient(to right, var(--primary-orange), var(--orange-600));
+            padding: 2rem;
+            border-radius: 1rem;
+            color: white;
+        }
+
+        .contact-section h4 {
+            font-size: 1.5rem;
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+
+        .contact-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.75rem;
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            padding: 1rem;
+            border-radius: 0.75rem;
+            transition: all 0.3s;
+            text-decoration: none;
+            color: white;
+        }
+
+        .contact-item:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-5px);
+        }
+
+        .contact-item.whatsapp {
+            background: #25D366;
+        }
+
+        .contact-item.whatsapp:hover {
+            background: #20BA5A;
+        }
+
+        .contact-item svg {
+            width: 1.75rem;
+            height: 1.75rem;
+        }
+
+        .contact-text {
+            font-size: 0.875rem;
+            font-weight: 500;
+            text-align: center;
+            word-break: break-all;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            padding: 5rem 2rem;
+            background: linear-gradient(135deg, var(--gray-900), var(--purple-900), black);
+            text-align: center;
+            color: white;
+        }
+
+        .cta-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .cta-content h2 {
+            font-size: 3rem;
+            font-weight: bold;
+            margin-bottom: 1.5rem;
+        }
+
+        .cta-content p {
+            font-size: 1.5rem;
+            color: var(--gray-200);
+            margin-bottom: 2.5rem;
+        }
+
+        .cta-button {
+            padding: 1.25rem 3rem;
+            background: var(--primary-orange);
+            color: white;
+            border: none;
+            border-radius: 0.75rem;
+            font-weight: bold;
+            font-size: 1.25rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 10px 30px rgba(255, 107, 0, 0.3);
+        }
+
+        .cta-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 30px rgba(255, 107, 0, 0.5);
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .mobile-menu-toggle {
+                display: block;
+            }
+
+            .section-nav {
+                display: none;
+                width: 100%;
+                flex-direction: column;
+            }
+
+            .section-nav.active {
+                display: flex;
+            }
+
+            .top-navbar-container {
+                flex-direction: column;
+            }
+
+            .navbar-brand {
+                width: 100%;
+                justify-content: space-between;
+            }
+
+            .hero {
+                padding-top: 6rem;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1.125rem;
+            }
+
+            .timeline {
+                display: none;
+            }
+
+            .step {
+                flex-direction: column !important;
+            }
+
+            .step-number {
+                position: relative;
+                left: 0;
+                transform: none;
+                margin-bottom: 1rem;
+            }
+
+            .step-content {
+                width: 100% !important;
+                padding: 1.5rem !important;
+                margin: 0 !important;
+            }
+
+            .section-header h2 {
+                font-size: 1.875rem;
+            }
+
+            .teachers-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .cta-content h2 {
+                font-size: 2rem;
+            }
+
+            .cta-content p {
+                font-size: 1.125rem;
+            }
+
+            .scroll-to-top {
+                bottom: 1rem;
+                right: 1rem;
+            }
+        }
+
+        /* Hidden class for language switching */
+        .hidden {
+            display: none !important;
+        }
+    </style>
+</head>
+<body>
+    <!-- Top Navigation Bar with Section Links -->
+    <nav class="top-navbar" id="topNavbar">
+        <div class="top-navbar-container">
+            <div class="navbar-brand">
+                <a href="index.html" class="back-home-btn">
+                    <svg width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                        <path fill-rule="evenodd" d="M15 8a.5.5 0 0 0-.5-.5H2.707l3.147-3.146a.5.5 0 1 0-.708-.708l-4 4a.5.5 0 0 0 0 .708l4 4a.5.5 0 0 0 .708-.708L2.707 8.5H14.5A.5.5 0 0 0 15 8z"/>
+                    </svg>
+                    <span class="lang-text" data-en="Back to Home" data-fr="Retour à l'Accueil" data-de="Zurück zur Startseite">Back to Home</span>
+                </a>
+                <div class="logo">Ausbildung Programme</div>
+                <button class="mobile-menu-toggle" onclick="toggleMobileMenu()">
+                    <svg fill="currentColor" viewBox="0 0 16 16">
+                        <path fill-rule="evenodd" d="M2.5 12a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5zm0-4a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5zm0-4a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5z"/>
+                    </svg>
+                </button>
+            </div>
+
+            <div class="section-nav" id="sectionNav">
+                <a href="#home" class="section-nav-link" data-en="Overview" data-fr="Aperçu" data-de="Überblick">Overview</a>
+                <a href="#statistics" class="section-nav-link" data-en="Statistics" data-fr="Statistiques" data-de="Statistiken">Statistics</a>
+                <a href="#steps" class="section-nav-link" data-en="Steps" data-fr="Étapes" data-de="Schritte">Steps</a>
+                <a href="#teachers" class="section-nav-link" data-en="Teachers" data-fr="Professeurs" data-de="Lehrer">Teachers</a>
+                <a href="#contact" class="section-nav-link" data-en="Contact" data-fr="Contact" data-de="Kontakt">Contact</a>
+            </div>
+
+            <div class="language-selector">
+                <button class="language-toggle" onclick="toggleDropdown()">
+                    🌐 <span id="currentLang">English</span>
+                </button>
+                <div class="language-dropdown" id="langDropdown">
+                    <div class="language-option" onclick="switchLanguage('en')">
+                        <span class="flag-icon">🇬🇧</span> English
+                    </div>
+                    <div class="language-option" onclick="switchLanguage('fr')">
+                        <span class="flag-icon">🇫🇷</span> Français
+                    </div>
+                    <div class="language-option" onclick="switchLanguage('de')">
+                        <span class="flag-icon">🇩🇪</span> Deutsch
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Scroll to Top Button -->
+    <button class="scroll-to-top" id="scrollToTop" onclick="scrollToTop()">
+        <svg fill="currentColor" viewBox="0 0 16 16">
+            <path fill-rule="evenodd" d="M8 15a.5.5 0 0 0 .5-.5V2.707l3.146 3.147a.5.5 0 0 0 .708-.708l-4-4a.5.5 0 0 0-.708 0l-4 4a.5.5 0 1 0 .708.708L7.5 2.707V14.5a.5.5 0 0 0 .5.5z"/>
+        </svg>
+    </button>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <img src="germany-hero-bg.jpg" alt="Study in Germany" class="hero-bg-image">
+        <div class="hero-content">
+            <div class="hero-badge">
+                <svg width="28" height="28" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M12 14l9-5-9-5-9 5 9 5z"/>
+                    <path d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"/>
+                </svg>
+                <span class="lang-text" data-en="Ausbildung Programme" data-fr="Programme Ausbildung" data-de="Ausbildungsprogramm">Ausbildung Programme</span>
+            </div>
+            <h1>
+                <span class="lang-text" data-en="Start Your Career in Germany" data-fr="Commencez Votre Carrière en Allemagne" data-de="Starten Sie Ihre Karriere in Deutschland">Start Your Career in Germany</span>
+            </h1>
+            <p>
+                <span class="lang-text" data-en="German vocational training program - Monthly salary, hands-on training, and internationally recognized certification" data-fr="Programme de formation professionnelle allemande - Salaire mensuel, formation pratique et certification reconnue internationalement" data-de="Deutsches Berufsausbildungsprogramm - Monatliches Gehalt, praktische Ausbildung und international anerkannte Zertifizierung">German vocational training program - Monthly salary, hands-on training, and internationally recognized certification</span>
+            </p>
+            <div class="hero-buttons">
+                <button class="btn-primary" onclick="window.location.href='index.html#registration'">
+                    <span class="lang-text" data-en="Start Application" data-fr="Commencer la Candidature" data-de="Bewerbung Starten">Start Application</span>
+                </button>
+                <button class="btn-secondary">
+                    <span class="lang-text" data-en="Download Guide" data-fr="Télécharger le Guide" data-de="Leitfaden Herunterladen">Download Guide</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Statistics -->
+    <section class="statistics" id="statistics">
+        <div class="statistics-container">
+            <div class="stat-item">
+                <div class="stat-icon">👥</div>
+                <div class="stat-number">20+</div>
+                <div class="stat-label">
+                    <span class="lang-text" data-en="Students in Germany" data-fr="Étudiants en Allemagne" data-de="Studenten in Deutschland">Students in Germany</span>
+                </div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-icon">🎓</div>
+                <div class="stat-number">95%</div>
+                <div class="stat-label">
+                    <span class="lang-text" data-en="Success Rate" data-fr="Taux de Réussite" data-de="Erfolgsquote">Success Rate</span>
+                </div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-icon">🌍</div>
+                <div class="stat-number">15+</div>
+                <div class="stat-label">
+                    <span class="lang-text" data-en="Partner Companies" data-fr="Entreprises Partenaires" data-de="Partnerunternehmen">Partner Companies</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Steps Section -->
+    <section class="steps-section" id="steps">
+        <div class="section-header">
+            <h2>
+                <span class="lang-text" data-en="Ausbildung Programme Steps" data-fr="Étapes du Programme Ausbildung" data-de="Ausbildungsprogramm Schritte">Ausbildung Programme Steps</span>
+            </h2>
+            <p>
+                <span class="lang-text" data-en="Your complete journey to vocational training in Germany - from language learning to starting your career" data-fr="Votre parcours complet vers la formation professionnelle en Allemagne - de l'apprentissage de la langue au début de votre carrière" data-de="Ihre vollständige Reise zur Berufsausbildung in Deutschland - vom Sprachenlernen bis zum Karrierestart">Your complete journey to vocational training in Germany - from language learning to starting your career</span>
+            </p>
+        </div>
+
+        <div class="steps-container">
+            <div class="timeline"></div>
+
+            <!-- Step 1 -->
+            <div class="step">
+                <div class="step-number">1</div>
+                <div class="step-content">
+                    <div class="step-header">
+                        <div class="step-icon">
+                            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+                            </svg>
+                        </div>
+                        <div class="step-title">
+                            <h3>
+                                <span class="lang-text" data-en="German Language Preparation" data-fr="Préparation en Allemand" data-de="Deutschvorbereitung">German Language Preparation</span>
+                            </h3>
+                            <span class="step-duration">
+                                <span class="lang-text" data-en="6-12 months" data-fr="6-12 mois" data-de="6-12 Monate">6-12 months</span>
+                            </span>
+                        </div>
+                    </div>
+                    <p class="step-description">
+                        <span class="lang-text" data-en="Achieve B2 German level through our intensive courses with certified instructors" data-fr="Atteignez le niveau B2-Deutschniveaud'allemand grâce à nos cours intensifs avec des instructeurs certifiés" data-de="Erreichen Sie B2-Deutschniveau-Deutschniveau durch unsere Intensivkurse mit zertifizierten Dozenten">Achieve B2-DeutschniveauGerman level through our intensive courses with certified instructors</span>
+                    </p>
+                    <div class="step-requirements">
+                        <h4>
+                            <span class="lang-text" data-en="Requirements:" data-fr="Exigences:" data-de="Anforderungen:">Requirements:</span>
+                        </h4>
+                        <div class="requirement-item">
+                            <span class="check-icon">✓</span>
+                            <span class="lang-text" data-en="No prior German knowledge required" data-fr="Aucune connaissance préalable de l'allemand requise" data-de="Keine Vorkenntnisse in Deutsch erforderlich">No prior German knowledge required</span>
+                        </div>
+                        <div class="requirement-item">
+                            <span class="check-icon">✓</span>
+                            <span class="lang-text" data-en="Regular attendance mandatory" data-fr="Présence régulière obligatoire" data-de="Regelmäßige Anwesenheit erforderlich">Regular attendance mandatory</span>
+                        </div>
+                        <div class="requirement-item">
+                            <span class="check-icon">✓</span>
+                            <span class="lang-text" data-en="Practice with native speakers" data-fr="Pratique avec des locuteurs natifs" data-de="Übung mit Muttersprachlern">Practice with native speakers</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 2 -->
+            <div class="step">
+                <div class="step-number">2</div>
+                <div class="step-content">
+                    <div class="step-header">
+                        <div class="step-icon">
+                            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                            </svg>
+                        </div>
+                        <div class="step-title">
+                            <h3>
+                                <span class="lang-text" data-en="Document Preparation" data-fr="Préparation des Documents" data-de="Dokumentenvorbereitung">Document Preparation</span>
+                            </h3>
+                            <span class="step-duration">
+                                <span class="lang-text" data-en="3-4 weeks" data-fr="3-4 semaines" data-de="3-4 Wochen">3-4 weeks</span>
+                            </span>
+                        </div>
+                    </div>
+                    <p class="step-description">
+                        <span class="lang-text" data-en="Translate and authenticate all required documents at German embassy" data-fr="Traduire et authentifier tous les documents requis à l'ambassade d'Allemagne" data-de="Übersetzen und beglaubigen Sie alle erforderlichen Dokumente bei der deutschen Botschaft">Translate and authenticate all required documents at German embassy</span>
+                    </p>
+                    <div class="step-requirements">
+                        <h4>
+                            <span class="lang-text" data-en="Requirements:" data-fr="Exigences:" data-de="Anforderungen:">Requirements:</span>
+                        </h4>
+                        <div class="requirement-item">
+                            <span class="check-icon">✓</span>
+                            <span class="lang-text" data-en="Educational certificates" data-fr="Certificats éducatifs" data-de="Bildungszeugnisse">Educational certificates</span>
+                        </div>
+                        <div class="requirement-item">
+                            <span class="check-icon">✓</span>
+                            <span class="lang-text" data-en="German CV (Lebenslauf)" data-fr="CV allemand (Lebenslauf)" data-de="Deutscher Lebenslauf">German CV (Lebenslauf)</span>
+                        </div>
+                        <div class="requirement-item">
+                            <span class="check-icon">✓</span>
+                            <span class="lang-text" data-en="Motivation letter" data-fr="Lettre de motivation" data-de="Motivationsschreiben">Motivation letter</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 3 -->
+            <div class="step">
+                <div class="step-number">3</div>
+                <div class="step-content">
+                    <div class="step-header">
+                        <div class="step-icon">
+                            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/>
+                            </svg>
+                        </div>
+                        <div class="step-title">
+                            <h3>
+                                <span class="lang-text" data-en="Coordination in Germany" data-fr="Coordination en Allemagne" data-de="Koordination in Deutschland">Coordination in Germany</span>
+                            </h3>
+                            <span class="step-duration">
+                                <span class="lang-text" data-en="1-5 months" data-fr="1-5 mois" data-de="1-5 Monate">1-5 months</span>
+                            </span>
+                        </div>
+                    </div>
+                    <p class="step-description">
+                        <span class="lang-text" data-en="Apply to selected German companies with our direct employer connections and receive official Ausbildung contract" data-fr="Postulez auprès d'entreprises allemandes sélectionnées grâce à nos connexions directes et recevez le contrat officiel d'Ausbildung" data-de="Bewerben Sie sich bei ausgewählten deutschen Unternehmen mit unseren direkten Arbeitgeberkontakten und erhalten Sie den offiziellen Ausbildungsvertrag">Apply to selected German companies with our direct employer connections and receive official Ausbildung contract</span>
+                    </p>
+                </div>
+            </div>
+<!-- Step 4 -->
+            <div class="step">
+                <div class="step-number">4</div>
+                <div class="step-content">
+                    <div class="step-header">
+                        <div class="step-icon">
+                            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                            </svg>
+                        </div>
+                        <div class="step-title">
+                            <h3>
+                                <span class="lang-text" data-en="Visa Processing" data-fr="Traitement du Visa" data-de="Visumbearbeitung">Visa Processing</span>
+                            </h3>
+                            <span class="step-duration">
+                                <span class="lang-text" data-en="4-8 weeks" data-fr="4-8 semaines" data-de="4-8 Wochen">4-8 weeks</span>
+                            </span>
+                        </div>
+                    </div>
+                    <p class="step-description">
+                        <span class="lang-text" data-en="Complete visa application with full documentation support" data-fr="Complétez la demande de visa avec un soutien complet en documentation" data-de="Vervollständigen Sie den Visumantrag mit voller Dokumentationsunterstützung">Complete visa application with full documentation support</span>
+                    </p>
+                </div>
+            </div>
+
+            <!-- Step 5 -->
+            <div class="step">
+                <div class="step-number">5</div>
+                <div class="step-content">
+                    <div class="step-header">
+                        <div class="step-icon">
+                            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/>
+                            </svg>
+                        </div>
+                        <div class="step-title">
+                            <h3>
+                                <span class="lang-text" data-en="Travel & Arrival" data-fr="Voyage & Arrivée" data-de="Reise & Ankunft">Travel & Arrival</span>
+                            </h3>
+                            <span class="step-duration">
+                                <span class="lang-text" data-en="1-2 weeks" data-fr="1-2 semaines" data-de="1-2 Wochen">1-2 weeks</span>
+                            </span>
+                        </div>
+                    </div>
+                    <p class="step-description">
+                        <span class="lang-text" data-en="Coordinate travel logistics and initial settlement in Germany" data-fr="Coordonnez la logistique de voyage et l'installation initiale en Allemagne" data-de="Koordinieren Sie die Reiselogistik und die erste Ansiedlung in Deutschland">Coordinate travel logistics and initial settlement in Germany</span>
+                    </p>
+                </div>
+            </div>
+
+            <!-- Step 6 -->
+            <div class="step">
+                <div class="step-number">6</div>
+                <div class="step-content">
+                    <div class="step-header">
+                        <div class="step-icon">
+                            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                            </svg>
+                        </div>
+                        <div class="step-title">
+                            <h3>
+                                <span class="lang-text" data-en="Start Ausbildung" data-fr="Début de l'Ausbildung" data-de="Ausbildung Beginnen">Start Ausbildung</span>
+                            </h3>
+                            <span class="step-duration">
+                                <span class="lang-text" data-en="2-3.5 years" data-fr="2-3.5 ans" data-de="2-3,5 Jahre">2-3.5 years</span>
+                            </span>
+                        </div>
+                    </div>
+                    <p class="step-description">
+                        <span class="lang-text" data-en="Begin your dual vocational training program in Germany" data-fr="Commencez votre programme de formation professionnelle duale en Allemagne" data-de="Beginnen Sie Ihr duales Berufsausbildungsprogramm in Deutschland">Begin your dual vocational training program in Germany</span>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Teachers Section -->
+    <section class="teachers-section" id="teachers">
+        <div class="section-header">
+            <h2>
+                <span class="lang-text" data-en="Our German Teachers" data-fr="Nos Professeurs d'Allemand" data-de="Unsere Deutschlehrer">Our German Teachers</span>
+            </h2>
+            <p>
+                <span class="lang-text" data-en="A team of certified teachers and experts to prepare you for life and work in Germany" data-fr="Une équipe de professeurs certifiés et experts pour vous préparer à la vie et au travail en Allemagne" data-de="Ein Team zertifizierter Lehrkräfte und Experten, um Sie auf Leben und Arbeit in Deutschland vorzubereiten">A team of certified teachers and experts to prepare you for life and work in Germany</span>
+            </p>
+        </div>
+
+        <div class="teachers-grid">
+            <!-- Teacher 1 -->
+            
+            <!-- Teacher 2 -->
+            <div class="teacher-card">
+                <div class="teacher-image">
+                    <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=400&h=400&fit=crop" alt="Anna Becker" class="teacher-photo">
+                    <div class="teacher-name-overlay">
+                        <h3>Kalaliz Amina</h3>
+                        <p>
+<span class="lang-text" 
+      data-en="German Language Specialist" 
+      data-fr="Spécialiste de la langue allemande" 
+      data-de="Spezialist für die deutsche Sprache">
+      German Language Specialist
+</span>                        </p>
+                    </div>
+                </div>
+                <div class="teacher-info">
+                    <div class="experience-badge">
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+                        </svg>
+                        <span>
+                            <span class="lang-text" data-en="5+ years specialized training" data-fr="5+ ans de formation spécialisée" data-de="5+ Jahre spezialisiertes Training">10+ years specialized training</span>
+                        </span>
+                    </div>
+                    <p class="teacher-bio">
+<span class="lang-text" 
+      data-en="Holds a Master's degree in Language Translation (German–English–Arabic) and experienced in teaching German from A1 to B2 intensive courses." 
+      data-fr="Titulaire d’un master en traduction des langues (allemand–anglais–arabe) et expérimenté(e) dans l’enseignement de l’allemand du niveau A1 à B2 en cours intensifs." 
+      data-de="Besitzt einen Masterabschluss in Sprachübersetzung (Deutsch–Englisch–Arabisch) und hat Erfahrung im Unterrichten von Deutsch von A1 bis B2 in Intensivkursen.">
+      Holds a Master's degree in Language Translation (German–English–Arabic) and experienced in teaching German from A1 to B2 intensive courses.
+</span>                    </p>
+                    <div class="languages-section">
+                        <h4>
+                            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129"/>
+                            </svg>
+                            <span class="lang-text" data-en="Languages:" data-fr="Langues:" data-de="Sprachen:">Languages:</span>
+                        </h4>
+                        <div class="language-tags">
+                            <span class="language-tag">Deutsch</span>
+                            <span class="language-tag">English</span>
+                            
+                        </div>
+                    </div>
+                    <div class="certifications">
+                        <h4>
+                            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"/>
+                            </svg>
+                            <span class="lang-text" data-en="Certifications:" data-fr="Certifications:" data-de="Zertifizierungen:">Certifications:</span>
+                        </h4>
+                        <div class="certification-item">
+                            <span style="color: var(--primary-orange)">•</span>
+                            <span class="lang-text" data-en="TELC C2 German Certificate" data-fr="Certificat TELC C2 Allemand" data-de="TELC C2 Deutsch Zertifikat">TELC C2 German Certificate</span>
+                        </div>
+                        <div class="certification-item">
+                            <span style="color: var(--primary-orange)">•</span>
+<span class="lang-text" 
+      data-en="Master in Translating Languages (English–Arabic–German)" 
+      data-fr="Master en traduction des langues (anglais–arabe–allemand)" 
+      data-de="Master in Sprachübersetzung (Englisch–Arabisch–Deutsch)">
+      Master in Translating Languages (English–Arabic–German)
+</span>                        </div>
+                        <div class="certification-item">
+                            <span style="color: var(--primary-orange)">•</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Teacher 3 -->
+            <div class="teacher-card">
+                <div class="teacher-image">
+                    <img src="" alt="Mehdi Larbi" class="teacher-photo">
+                    <div class="teacher-name-overlay">
+                        <h3>Mehdi Larbi</h3>
+                        <p>
+                            <span class="lang-text" data-en="German-Arabic Language Bridge" data-fr="Pont linguistique allemand-arabe" data-de="Deutsch-Arabische Sprachbrücke">German-Arabic Language Bridge</span>
+                        </p>
+                    </div>
+                </div>
+                <div class="teacher-info">
+                    <div class="experience-badge">
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+                        </svg>
+                        <span>
+                            <span class="lang-text" data-en="8+ years bilingual instruction" data-fr="8+ ans d'enseignement bilingue" data-de="8+ Jahre zweisprachiger Unterricht">8+ years bilingual instruction</span>
+                        </span>
+                    </div>
+                    <p class="teacher-bio">
+                        <span class="lang-text" data-en="Algerian-German dual national with deep understanding of both cultures. Completed Ausbildung in Germany and returned to help Algerian youth achieve their German dreams." data-fr="Double national algérien-allemand avec une compréhension profonde des deux cultures. A complété l'Ausbildung en Allemagne et est revenu pour aider les jeunes algériens à réaliser leurs rêves." data-de="Algerisch-deutscher Doppelstaatsangehöriger mit tiefem Verständnis beider Kulturen. Hat seine Ausbildung in Deutschland abgeschlossen und ist zurückgekehrt, um algerischen Jugendlichen bei der Verwirklichung ihrer deutschen Träume zu helfen.">Algerian-German dual national with deep understanding of both cultures. Completed Ausbildung in Germany and returned to help Algerian youth achieve their German dreams.</span>
+                    </p>
+                    <div class="languages-section">
+                        <h4>
+                            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129"/>
+                            </svg>
+                            <span class="lang-text" data-en="Languages:" data-fr="Langues:" data-de="Sprachen:">Languages:</span>
+                        </h4>
+                        <div class="language-tags">
+                            <span class="language-tag">العربية</span>
+                            <span class="language-tag">Deutsch</span>
+                            <span class="language-tag">Français</span>
+                            <span class="language-tag">English</span>
+                        </div>
+                    </div>
+                    <div class="certifications">
+                        <h4>
+                            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"/>
+                            </svg>
+                            <span class="lang-text" data-en="Certifications:" data-fr="Certifications:" data-de="Zertifizierungen:">Certifications:</span>
+                        </h4>
+                        <div class="certification-item">
+                            <span style="color: var(--primary-orange)">•</span>
+                            <span class="lang-text" data-en="Goethe B2 Certificate" data-fr="Certificat Goethe B2" data-de="Goethe B2 Zertifikat">Goethe B2 Certificate</span>
+                        </div>
+                        <div class="certification-item">
+                            <span style="color: var(--primary-orange)">•</span>
+                            <span class="lang-text" data-en="Completed Mechatronics Ausbildung" data-fr="Ausbildung en mécatronique complété" data-de="Abgeschlossene Mechatroniker-Ausbildung">Completed Mechatronics Ausbildung</span>
+                        </div>
+                        <div class="certification-item">
+                            <span style="color: var(--primary-orange)">•</span>
+                            <span class="lang-text" data-en="University Degree in Engineering" data-fr="Diplôme universitaire en ingénierie" data-de="Universitätsabschluss in Ingenieurwesen">University Degree in Engineering</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Coordinator Section -->
+    <section class="coordinator-section" id="contact">
+        <div class="section-header">
+            <h2>
+                <span class="lang-text" data-en="Your Support in Germany" data-fr="Votre Support en Allemagne" data-de="Ihre Unterstützung in Deutschland">Your Support in Germany</span>
+            </h2>
+            <p>
+                <span class="lang-text" data-en="A dedicated coordinator on-site in Germany to ensure your success" data-fr="Un coordinateur dédié sur place en Allemagne pour assurer votre réussite" data-de="Ein engagierter Koordinator vor Ort in Deutschland, um Ihren Erfolg zu sichern">A dedicated coordinator on-site in Germany to ensure your success</span>
+            </p>
+        </div>
+
+        <div class="coordinator-card">
+            <div class="coordinator-header">
+                <div class="coordinator-header-content">
+                    <h2>
+                        <span class="lang-text" data-en="Our Coordinator in Germany" data-fr="Notre Coordinateur en Allemagne" data-de="Unser Koordinator in Deutschland">Our Coordinator in Germany</span>
+                    </h2>
+                    <p>
+                        <span class="lang-text" data-en="Your trusted partner in Germany" data-fr="Votre partenaire de confiance en Allemagne" data-de="Ihr vertrauenswürdiger Partner in Deutschland">Your trusted partner in Germany</span>
+                    </p>
+                </div>
+            </div>
+
+            <div class="coordinator-body">
+                
+
+                <div class="coordinator-name">
+                    <h3>Riad Sami Dahman</h3>
+                    <p class="coordinator-position">
+                        <span class="lang-text" data-en="Ausbildung Program Coordinator - Germany" data-fr="Coordinateur du programme Ausbildung - Allemagne" data-de="Ausbildungsprogramm-Koordinator - Deutschland">Ausbildung Program Coordinator - Germany</span>
+                    </p>
+                    <div class="coordinator-location">
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                        </svg>
+                        <span>Hanover, Germany</span>
+                    </div>
+                </div>
+
+                <div class="coordinator-bio">
+                </div>
+
+                <div class="responsibilities-grid">
+                    <h4>
+                        <span class="lang-text" data-en="Responsibilities:" data-fr="Responsabilités:" data-de="Verantwortlichkeiten:">Responsibilities:</span>
+                    </h4>
+                    <div class="responsibility-item">
+                        <div class="bullet"></div>
+                        <span class="lang-text" data-en="Company liaison and placement coordination" data-fr="Liaison avec les entreprises et coordination du placement" data-de="Unternehmensverbindung und Vermittlungskoordination">Company liaison and placement coordination</span>
+                    </div>
+                    <div class="responsibility-item">
+                        <div class="bullet"></div>
+                        <span class="lang-text" data-en="Accommodation and settlement assistance" data-fr="Assistance au logement et à l'installation" data-de="Unterkunfts- und Niederlassungshilfe">Accommodation and settlement assistance</span>
+                    </div>
+                    <div class="responsibility-item">
+                        <div class="bullet"></div>
+                        <span class="lang-text" data-en="Visa and legal documentation support" data-fr="Support visa et documentation légale" data-de="Visum- und Rechtsdokumentationsunterstützung">Visa and legal documentation support</span>
+                    </div>
+                    <div class="responsibility-item">
+                        <div class="bullet"></div>
+                        <span class="lang-text" data-en="On-arrival orientation and integration" data-fr="Orientation à l'arrivée et intégration" data-de="Orientierung bei Ankunft und Integration">On-arrival orientation and integration</span>
+                    </div>
+                    <div class="responsibility-item">
+                        <div class="bullet"></div>
+                        <span class="lang-text" data-en="Ongoing student mentorship in Germany" data-fr="Mentorat continu des étudiants en Allemagne" data-de="Laufende Studentenbetreuung in Deutschland">Ongoing student mentorship in Germany</span>
+                    </div>
+                    <div class="responsibility-item">
+                        <div class="bullet"></div>
+                        <span class="lang-text" data-en="Problem-solving and crisis management" data-fr="Résolution de problèmes et gestion de crise" data-de="Problemlösung und Krisenmanagement">Problem-solving and crisis management</span>
+                    </div>
+                </div>
+
+                <div class="contact-section">
+                    <h4>
+                        <span class="lang-text" data-en="Contact Us" data-fr="Contactez-nous" data-de="Kontaktieren Sie uns">Contact Us</span>
+                    </h4>
+                    <div class="contact-grid">
+                        <a href="mailto:thomas.hoffmann@institut-stech.de" class="contact-item">
+                            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                            </svg>
+                            <span class="contact-text">riad.samidahman@institut-stech.de</span>
+                        </a>
+                        <a href="tel:+493012345678" class="contact-item">
+                            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+                            </svg>
+                            <span class="contact-text">+49 30 1234 5678</span>
+                        </a>
+                        <a href="https://wa.me/4930123456789" target="_blank" class="contact-item whatsapp">
+                            <svg fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+                            </svg>
+                            <span class="contact-text">WhatsApp</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="cta-content">
+            <h2>
+                <span class="lang-text" data-en="Ready to Start?" data-fr="Prêt à Commencer?" data-de="Bereit zu Beginnen?">Ready to Start?</span>
+            </h2>
+            <p>
+                <span class="lang-text" data-en="Join hundreds of students who have achieved their dreams in Germany" data-fr="Rejoignez des centaines d'étudiants qui ont réalisé leurs rêves en Allemagne" data-de="Schließen Sie sich Hunderten von Studenten an, die ihre Träume in Deutschland verwirklicht haben">Join hundreds of students who have achieved their dreams in Germany</span>
+            </p>
+            <button class="cta-button" onclick="window.location.href='index.html#registration'">
+                <span class="lang-text" data-en="Book Free Consultation" data-fr="Réserver une Consultation Gratuite" data-de="Kostenlose Beratung Buchen">Book Free Consultation</span>
+            </button>
+        </div>
+    </section>
+
+    <script>
+        // Language system
+        let currentLang = 'en';
+
+        const langNames = {
+            'en': 'English',
+            'fr': 'Français',
+            'de': 'Deutsch'
+        };
+
+        function toggleDropdown() {
+            const dropdown = document.getElementById('langDropdown');
+            dropdown.classList.toggle('active');
+        }
+
+        function switchLanguage(lang) {
+            currentLang = lang;
+            
+            // Update current language display
+            document.getElementById('currentLang').textContent = langNames[lang];
+            
+            // Update all text elements with data attributes
+            const elements = document.querySelectorAll('.lang-text');
+            elements.forEach(element => {
+                const text = element.getAttribute('data-' + lang);
+                if (text) {
+                    element.textContent = text;
+                }
+            });
+
+            // Update navigation links
+            const navLinks = document.querySelectorAll('.section-nav-link');
+            navLinks.forEach(link => {
+                const text = link.getAttribute('data-' + lang);
+                if (text) {
+                    link.textContent = text;
+                }
+            });
+
+            // Update back home button
+            const backBtn = document.querySelector('.back-home-btn .lang-text');
+            if (backBtn) {
+                const text = backBtn.getAttribute('data-' + lang);
+                if (text) {
+                    backBtn.textContent = text;
+                }
+            }
+
+            // Close dropdown
+            document.getElementById('langDropdown').classList.remove('active');
+        }
+
+        // Close dropdown when clicking outside
+        document.addEventListener('click', function(event) {
+            const selector = document.querySelector('.language-selector');
+            const dropdown = document.getElementById('langDropdown');
+            
+            if (selector && !selector.contains(event.target)) {
+                dropdown.classList.remove('active');
+            }
+        });
+
+        // Mobile menu toggle
+        function toggleMobileMenu() {
+            const sectionNav = document.getElementById('sectionNav');
+            sectionNav.classList.toggle('active');
+        }
+
+        // Scroll to top functionality
+        function scrollToTop() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        }
+
+        // Show/hide scroll to top button
+        window.addEventListener('scroll', function() {
+            const scrollButton = document.getElementById('scrollToTop');
+            if (window.pageYOffset > 300) {
+                scrollButton.classList.add('visible');
+            } else {
+                scrollButton.classList.remove('visible');
+            }
+        });
+
+        // Section navigation active state
+        window.addEventListener('scroll', function() {
+            const sections = document.querySelectorAll('section[id]');
+            const navLinks = document.querySelectorAll('.section-nav-link');
+            
+            let current = '';
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (pageYOffset >= (sectionTop - 200)) {
+                    current = section.getAttribute('id');
+                }
+            });
+            
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === '#' + current) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        // Smooth scroll for all anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    const navbarHeight = document.querySelector('.top-navbar').offsetHeight;
+                    const targetPosition = target.offsetTop - navbarHeight;
+                    
+                    window.scrollTo({
+                        top: targetPosition,
+                        behavior: 'smooth'
+                    });
+
+                    // Close mobile menu if open
+                    const sectionNav = document.getElementById('sectionNav');
+                    if (sectionNav.classList.contains('active')) {
+                        sectionNav.classList.remove('active');
+                    }
+                }
+            });
+        });
+
+        // Initialize with English
+        switchLanguage('en');
+    </script>
+
+    <!-- Footer -->
+    <footer style="background: var(--gray-900); color: white; padding: 3rem 2rem; text-align: center;">
+        <div style="max-width: 1200px; margin: 0 auto;">
+            <h3 style="color: var(--primary-orange); margin-bottom: 1rem; font-size: 1.5rem;">Institut S Tech</h3>
+            <p style="margin-bottom: 2rem; color: var(--gray-200);">Your partner for excellence in tech training and Ausbildung programs in Germany</p>
+
+            <div style="display: flex; justify-content: center; gap: 2rem; margin: 2rem 0; flex-wrap: wrap;">
+                <a href="tel:+213663576171" style="color: var(--gray-200); text-decoration: none; display: flex; align-items: center; gap: 0.5rem; transition: color 0.3s;">
+                    <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+                    +213 663 576 171 (WhatsApp)
+                </a>
+                <a href="mailto:stechinstitut@gmail.com" style="color: var(--gray-200); text-decoration: none; display: flex; align-items: center; gap: 0.5rem; transition: color 0.3s;">
+                    <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+                    stechinstitut@gmail.com
+                </a>
+                <a href="https://web.facebook.com/profile.php?id=61574602074643" target="_blank" style="color: var(--gray-200); text-decoration: none; display: flex; align-items: center; gap: 0.5rem; transition: color 0.3s;">
+                    <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+                    Facebook
+                </a>
+                <a href="https://www.instagram.com/s_tech_institute/" target="_blank" style="color: var(--gray-200); text-decoration: none; display: flex; align-items: center; gap: 0.5rem; transition: color 0.3s;">
+                    <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+                    Instagram
+                </a>
+            </div>
+
+            <p style="margin-top: 2rem; color: var(--gray-600);">
+                © 2026 Institut S Tech. All rights reserved.
+            </p>
+        </div>
+    </footer>
+</body>
+</html>

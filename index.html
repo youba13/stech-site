@@ -1,0 +1,2108 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n="page_title">Institut S Tech - Tlemcen | Formation Tech, Langues, Allemagne & Enfants</title>
+    <style>
+        /* ====================================
+   Institut S Tech - Main Stylesheet
+   Design System: Orange/Black/White
+   ==================================== */
+
+/* CSS Variables */
+:root {
+    --primary-orange: #FF6B00;
+    --primary-black: #000000;
+    --primary-white: #FFFFFF;
+    --gray-50: #F9FAFB;
+    --gray-100: #F3F4F6;
+    --gray-200: #E5E7EB;
+    --gray-600: #4B5563;
+    --gray-700: #374151;
+    --gray-800: #1F2937;
+    --gray-900: #111827;
+    --purple-600: #9333EA;
+    --purple-900: #581C87;
+    --blue-500: #3B82F6;
+    --green-500: #10B981;
+    --orange-100: #FFEDD5;
+    --orange-600: #EA580C;
+}
+
+/* Reset & Base */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    line-height: 1.6;
+    color: var(--gray-900);
+    background: var(--primary-white);
+    scroll-behavior: smooth;
+}
+
+/* Scroll Progress Bar */
+.scroll-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 4px;
+    background: linear-gradient(to right, var(--primary-orange), var(--orange-600));
+    z-index: 3000;
+    transition: width 0.1s;
+}
+
+/* Navigation */
+nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 2000;
+    background: var(--primary-white);
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    transition: all 0.3s;
+}
+
+.nav-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--primary-orange);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: transform 0.3s;
+}
+
+.logo:hover {
+    transform: scale(1.05);
+}
+
+.logo svg {
+    width: 40px;
+    height: 40px;
+}
+
+nav ul {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+    align-items: center;
+}
+
+nav ul li a {
+    text-decoration: none;
+    color: var(--gray-700);
+    font-weight: 500;
+    transition: color 0.3s;
+    cursor: pointer;
+}
+
+nav ul li a:hover,
+nav ul li a.active {
+    color: var(--primary-orange);
+}
+
+/* Language Selector */
+.language-selector {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+}
+
+.language-btn {
+    background: transparent;
+    border: 2px solid var(--gray-200);
+    border-radius: 0.5rem;
+    padding: 0.4rem 0.8rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+    color: var(--gray-600);
+}
+
+.language-btn:hover {
+    border-color: var(--primary-orange);
+    color: var(--primary-orange);
+}
+
+.language-btn.active {
+    background: var(--primary-orange);
+    border-color: var(--primary-orange);
+    color: white;
+}
+
+/* Hero Section */
+#home {
+    position: relative;
+    min-height: 100vh;
+    background: linear-gradient(135deg, var(--gray-900) 0%, var(--purple-900) 50%, #C2410C 100%);
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8rem 2rem 4rem;
+}
+
+#home::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.7), rgba(0,0,0,0.3));
+    z-index: 1;
+}
+
+.hero-bg-image {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.4;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 10;
+    max-width: 1280px;
+    color: white;
+    text-align: center;
+}
+
+.hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(10px);
+    padding: 0.75rem 1.5rem;
+    border-radius: 2rem;
+    margin-bottom: 1.5rem;
+    animation: fadeInUp 0.6s ease-out;
+}
+
+.hero-content h1 {
+    font-size: 4rem;
+    font-weight: bold;
+    margin-bottom: 1.5rem;
+    line-height: 1.2;
+    animation: fadeInUp 0.6s ease-out 0.2s both;
+}
+
+.hero-subtitle {
+    font-size: 1.5rem;
+    color: var(--gray-200);
+    margin-bottom: 3rem;
+    max-width: 900px;
+    margin-left: auto;
+    margin-right: auto;
+    animation: fadeInUp 0.6s ease-out 0.4s both;
+}
+
+.hero-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+    max-width: 1200px;
+    margin: 0 auto 3rem;
+    animation: fadeInUp 0.6s ease-out 0.6s both;
+}
+
+.hero-card {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    padding: 2rem;
+    border-radius: 1rem;
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    transition: all 0.3s;
+    cursor: pointer;
+}
+
+.hero-card:hover {
+    transform: translateY(-10px);
+    background: rgba(255, 255, 255, 0.15);
+    border-color: var(--primary-orange);
+    box-shadow: 0 20px 40px rgba(255, 107, 0, 0.3);
+}
+
+.hero-card-icon {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+}
+
+.hero-card h3 {
+    font-size: 1.25rem;
+    margin-bottom: 0.5rem;
+}
+
+.hero-card p {
+    font-size: 0.875rem;
+    color: var(--gray-200);
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+/* Buttons */
+.btn-primary,
+.btn-secondary,
+button[type="submit"],
+.cta-button {
+    padding: 1rem 2rem;
+    border-radius: 0.75rem;
+    font-weight: bold;
+    font-size: 1.125rem;
+    cursor: pointer;
+    transition: all 0.3s;
+    text-decoration: none;
+    display: inline-block;
+    border: none;
+}
+
+.btn-primary,
+button[type="submit"],
+.cta-button {
+    background: var(--primary-orange);
+    color: white;
+}
+
+.btn-primary:hover,
+button[type="submit"]:hover,
+.cta-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 30px rgba(255, 107, 0, 0.4);
+}
+
+.btn-secondary {
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    backdrop-filter: blur(10px);
+}
+
+.btn-secondary:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: translateY(-2px);
+}
+
+/* Sections */
+section {
+    padding: 5rem 2rem;
+}
+
+section:nth-child(even) {
+    background: var(--gray-50);
+}
+
+.section-title,
+.section-header h2,
+h2 {
+    font-size: 2.5rem;
+    font-weight: bold;
+    margin-bottom: 1rem;
+    color: var(--gray-900);
+    text-align: center;
+}
+
+.section-description,
+.section-header p {
+    font-size: 1.25rem;
+    color: var(--gray-600);
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto 4rem;
+}
+
+/* Section Images */
+.section-image {
+    width: 100%;
+    max-width: 1200px;
+    height: 400px;
+    object-fit: cover;
+    border-radius: 1rem;
+    margin: 0 auto 3rem;
+    display: block;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+}
+
+.section-image-small {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 0.75rem;
+    margin-bottom: 1.5rem;
+}
+
+/* Course Cards with Images */
+.course-card-image {
+    position: relative;
+    overflow: hidden;
+    border-radius: 1rem;
+    background: white;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s;
+}
+
+.course-card-image:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(255, 107, 0, 0.2);
+}
+
+.course-card-image img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+}
+
+.course-card-image .card-content {
+    padding: 1.5rem;
+}
+
+.course-card-image h4 {
+    color: var(--primary-orange);
+    font-size: 1.25rem;
+    margin-bottom: 0.75rem;
+}
+
+.course-card-image p {
+    color: var(--gray-700);
+    margin-bottom: 1rem;
+    font-size: 0.95rem;
+}
+
+/* Department Cards */
+.department,
+.department-card {
+    max-width: 1280px;
+    margin: 0 auto 4rem;
+}
+
+.department-header {
+    background: linear-gradient(to right, var(--primary-orange), var(--orange-600));
+    color: white;
+    padding: 2rem;
+    border-radius: 1rem 1rem 0 0;
+}
+
+.department-header h3 {
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+}
+
+.department-header p {
+    font-size: 1.125rem;
+    opacity: 0.9;
+}
+
+.department-content {
+    background: white;
+    padding: 2rem;
+    border-radius: 0 0 1rem 1rem;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+}
+
+/* Course Cards */
+.courses-grid,
+.programs-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    margin-bottom: 2rem;
+}
+
+.course-card,
+.program-card {
+    background: var(--gray-50);
+    padding: 2rem;
+    border-radius: 1rem;
+    border: 2px solid transparent;
+    transition: all 0.3s;
+}
+
+.course-card:hover,
+.program-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--primary-orange);
+    box-shadow: 0 10px 30px rgba(255, 107, 0, 0.2);
+}
+
+.course-card h4,
+.program-card h4 {
+    color: var(--primary-orange);
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+}
+
+.course-card p,
+.program-card p {
+    color: var(--gray-700);
+    margin-bottom: 1rem;
+}
+
+/* Tech Tags */
+.tech-stack,
+.course-tech,
+.technologies {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 1rem 0;
+}
+
+.tech-tag,
+.tech-item {
+    padding: 0.25rem 0.75rem;
+    background: #DBEAFE;
+    color: #1E40AF;
+    border-radius: 1rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+}
+
+.course-duration,
+.course-meta,
+.program-duration {
+    color: var(--gray-600);
+    font-size: 0.875rem;
+    margin-top: 1rem;
+}
+
+/* Features Grid */
+.features-grid,
+.benefits-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+    margin: 2rem 0;
+}
+
+.feature-card,
+.feature-item,
+.benefit-card {
+    display: flex;
+    align-items: start;
+    gap: 1rem;
+    padding: 1.5rem;
+    background: white;
+    border-radius: 0.75rem;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+    transition: all 0.3s;
+}
+
+.feature-card:hover,
+.feature-item:hover,
+.benefit-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(255, 107, 0, 0.15);
+}
+
+.feature-icon,
+.benefit-icon {
+    font-size: 2rem;
+    flex-shrink: 0;
+}
+
+.feature-card h4,
+.feature-item h4,
+.benefit-card h4 {
+    color: var(--gray-800);
+    margin-bottom: 0.5rem;
+}
+
+.feature-card p,
+.feature-item p,
+.benefit-card p {
+    color: var(--gray-600);
+    font-size: 0.875rem;
+}
+
+/* Pricing Box */
+.pricing-box,
+.price-card {
+    background: linear-gradient(135deg, #FAF5FF, white, #FFF7ED);
+    padding: 2rem;
+    border-radius: 1rem;
+    border: 2px solid var(--primary-orange);
+    text-align: center;
+    max-width: 600px;
+    margin: 2rem auto;
+}
+
+.price,
+.pricing-amount {
+    font-size: 3rem;
+    font-weight: bold;
+    color: var(--primary-orange);
+    margin: 1rem 0;
+}
+
+.price-note,
+.pricing-details {
+    color: var(--gray-600);
+    margin-bottom: 1.5rem;
+}
+
+/* Registration Form */
+.registration-section,
+#registration {
+    background: var(--gray-50);
+}
+
+.registration-form,
+.contact-form {
+    max-width: 800px;
+    margin: 0 auto;
+    background: white;
+    padding: 3rem;
+    border-radius: 1.5rem;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+}
+
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    color: var(--gray-700);
+    font-weight: 500;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 0.75rem;
+    border: 2px solid var(--gray-200);
+    border-radius: 0.5rem;
+    font-size: 1rem;
+    transition: border-color 0.3s;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--primary-orange);
+}
+
+/* Success Message */
+.success-message,
+.alert-success {
+    display: none;
+    background: var(--green-500);
+    color: white;
+    padding: 1.5rem;
+    border-radius: 0.75rem;
+    margin-bottom: 2rem;
+    text-align: center;
+}
+
+.success-message.show,
+.alert-success.show {
+    display: block;
+    animation: slideDown 0.5s ease-out;
+}
+
+/* Statistics/Info Boxes */
+.stats-grid,
+.info-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 2rem;
+    margin: 3rem 0;
+}
+
+.stat-card,
+.info-card {
+    background: white;
+    padding: 2rem;
+    border-radius: 1rem;
+    text-align: center;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s;
+}
+
+.stat-card:hover,
+.info-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(255, 107, 0, 0.2);
+}
+
+.stat-number {
+    font-size: 3rem;
+    font-weight: bold;
+    color: var(--primary-orange);
+    margin-bottom: 0.5rem;
+}
+
+.stat-label {
+    color: var(--gray-600);
+    font-size: 1rem;
+}
+
+/* Footer */
+footer {
+    background: var(--gray-900);
+    color: white;
+    padding: 3rem 2rem;
+    text-align: center;
+}
+
+.footer-content {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.footer-links {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    margin: 2rem 0;
+    flex-wrap: wrap;
+}
+
+.footer-links a {
+    color: var(--gray-200);
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+.footer-links a:hover {
+    color: var(--primary-orange);
+}
+
+.footer-info,
+.footer-social {
+    margin-top: 2rem;
+}
+
+.footer-info h3 {
+    color: var(--primary-orange);
+    margin-bottom: 1rem;
+}
+
+/* Scroll to Top Button */
+.scroll-to-top,
+#scrollToTop {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    width: 3rem;
+    height: 3rem;
+    background: var(--primary-orange);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 15px rgba(255, 107, 0, 0.4);
+    transition: all 0.3s;
+    z-index: 1000;
+    font-size: 1.5rem;
+}
+
+.scroll-to-top.visible,
+#scrollToTop.visible {
+    display: flex;
+}
+
+.scroll-to-top:hover,
+#scrollToTop:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 20px rgba(255, 107, 0, 0.5);
+}
+
+/* Mobile Menu Toggle */
+.mobile-menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: var(--gray-700);
+}
+
+/* Animations */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Lists */
+ul li,
+ol li {
+    margin-bottom: 0.5rem;
+    color: var(--gray-700);
+}
+
+/* Links */
+a {
+    color: var(--primary-orange);
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+a:hover {
+    color: var(--orange-600);
+}
+
+/* Cards - General */
+.card {
+    background: white;
+    padding: 2rem;
+    border-radius: 1rem;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(255, 107, 0, 0.2);
+}
+
+/* Image Grid for Sections */
+.image-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+    margin: 2rem 0;
+}
+
+.image-grid-item {
+    position: relative;
+    border-radius: 1rem;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.image-grid-item img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    transition: transform 0.3s;
+}
+
+.image-grid-item:hover img {
+    transform: scale(1.05);
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+    .nav-links {
+        display: none;
+    }
+
+    .mobile-menu-toggle {
+        display: block;
+    }
+
+    .language-selector {
+        margin-left: auto;
+        margin-right: 1rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .hero-content h1 {
+        font-size: 2.5rem;
+    }
+
+    .hero-subtitle {
+        font-size: 1.125rem;
+    }
+
+    .hero-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .section-title,
+    .section-header h2,
+    h2 {
+        font-size: 2rem;
+    }
+
+    .courses-grid,
+    .programs-grid,
+    .features-grid,
+    .benefits-grid,
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .pricing-box,
+    .price-card {
+        padding: 1.5rem;
+    }
+
+    .price,
+    .pricing-amount {
+        font-size: 2rem;
+    }
+
+    .registration-form,
+    .contact-form {
+        padding: 2rem;
+    }
+
+    .language-btn {
+        padding: 0.3rem 0.5rem;
+        font-size: 0.75rem;
+    }
+
+    .section-image {
+        height: 250px;
+    }
+
+    .image-grid-item img {
+        height: 180px;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero-content h1 {
+        font-size: 1.875rem;
+    }
+
+    .nav-container {
+        padding: 1rem;
+    }
+
+    section {
+        padding: 3rem 1rem;
+    }
+
+    .language-selector {
+        gap: 0.25rem;
+    }
+
+    .language-btn {
+        padding: 0.25rem 0.4rem;
+        font-size: 0.7rem;
+    }
+}
+
+/* Utility Classes */
+.text-center {
+    text-align: center;
+}
+
+.text-orange {
+    color: var(--primary-orange);
+}
+
+.bg-orange {
+    background: var(--primary-orange);
+}
+
+.bg-gradient {
+    background: linear-gradient(to right, var(--primary-orange), var(--orange-600));
+}
+
+.mb-1 { margin-bottom: 0.5rem; }
+.mb-2 { margin-bottom: 1rem; }
+.mb-3 { margin-bottom: 1.5rem; }
+.mb-4 { margin-bottom: 2rem; }
+
+.mt-1 { margin-top: 0.5rem; }
+.mt-2 { margin-top: 1rem; }
+.mt-3 { margin-top: 1.5rem; }
+.mt-4 { margin-top: 2rem; }
+
+.p-1 { padding: 0.5rem; }
+.p-2 { padding: 1rem; }
+.p-3 { padding: 1.5rem; }
+.p-4 { padding: 2rem; }
+
+    </style>
+</head>
+<body>
+    <!-- Scroll Progress -->
+    <div class="scroll-progress" id="scrollProgress"></div>
+
+    <!-- Navigation -->
+    <nav id="mainNav">
+        <div class="nav-container">
+            <div class="logo" onclick="scrollToSection('home')">
+                <span>🎓</span>
+                <span>Institut S Tech</span>
+            </div>
+            <ul class="nav-links">
+                <li><a onclick="scrollToSection('home')" data-i18n="nav_home">Accueil</a></li>
+                <li><a onclick="scrollToSection('tech')" data-i18n="nav_tech">Formation Tech</a></li>
+                <li><a href="./asu3.html"data-i18n="nav_germany" >Étudier en Allemagne</a></li>
+                <li><a onclick="scrollToSection('langues')" data-i18n="nav_langues">Langues</a></li>
+                <li><a onclick="scrollToSection('enfants')" data-i18n="nav_enfants">Enfants</a></li>
+                <li><a onclick="scrollToSection('entreprise')" data-i18n="nav_entreprise">Entreprise</a></li>
+                <li><a onclick="scrollToSection('registration')" data-i18n="nav_inscription">Inscription</a></li>
+            </ul>
+            <div class="language-selector">
+                <button class="language-btn active" onclick="changeLanguage('fr')" data-lang="fr">FR</button>
+                <button class="language-btn" onclick="changeLanguage('en')" data-lang="en">EN</button>
+                <button class="language-btn" onclick="changeLanguage('de')" data-lang="de">DE</button>
+            </div>
+            <button class="mobile-menu-toggle" onclick="toggleMobileMenu()">
+                ☰
+            </button>
+        </div>
+    </nav>
+
+    <!-- Scroll to Top Button -->
+    <button class="scroll-to-top" id="scrollToTop" onclick="scrollToTop()">
+        ↑
+    </button>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <img src="images/hero-bg.jpg" alt="Tech Education" class="hero-bg-image">
+        <div class="hero-content">
+            <div class="hero-badge">
+                🚀 <span data-i18n="hero_badge">Votre Avenir Commence Ici</span>
+            </div>
+            <h1 data-i18n="hero_title">Choisissez votre parcours vers le succès</h1>
+            <p class="hero-subtitle" data-i18n="hero_subtitle">
+                Formation tech intensive, préparation Allemagne, cours de langues internationales, 
+                technologies pour enfants et solutions entreprise - tout sous un même toit à Tlemcen
+            </p>
+            
+            <div class="hero-cards">
+                <div class="hero-card" onclick="scrollToSection('tech')">
+                    <div class="hero-card-icon">💻</div>
+                    <h3 data-i18n="hero_card_tech">Devenez Expert Tech en 3 Mois</h3>
+                </div>
+                <div class="hero-card" onclick="window.location.href='ausbildung.html'">
+                    <div class="hero-card-icon">🇩🇪</div>
+                    <h3 data-i18n="hero_card_germany">Étudiez et Travaillez en Allemagne</h3>
+                </div>
+                <div class="hero-card" onclick="scrollToSection('langues')">
+                    <div class="hero-card-icon">🌍</div>
+                    <h3 data-i18n="hero_card_languages">Maîtrisez les Langues Internationales</h3>
+                </div>
+                <div class="hero-card" onclick="scrollToSection('enfants')">
+                    <div class="hero-card-icon">🤖</div>
+                    <h3 data-i18n="hero_card_kids">Technologies pour Enfants 8-16 ans</h3>
+                </div>
+                <div class="hero-card" onclick="scrollToSection('entreprise')">
+                    <div class="hero-card-icon">🏢</div>
+                    <h3 data-i18n="hero_card_corporate">Formations Sur Mesure</h3>
+                </div>
+            </div>
+
+            <div class="hero-buttons">
+                <button class="btn-primary" onclick="scrollToSection('registration')" data-i18n="hero_cta">
+                    Réservez votre place dès aujourd'hui
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tech Department -->
+    <section id="tech">
+        <div class="section-header">
+            <h2 data-i18n="tech_title">🚀 Formation Tech Intensive</h2>
+            <p data-i18n="tech_subtitle">Bootcamps de 12 semaines pour devenir développeur professionnel</p>
+        </div>
+
+        <img src="images/tech-coding.jpg" alt="Coding and Programming" class="section-image">
+
+        <div class="department">
+            <div class="department-content">
+                <div class="courses-grid">
+                    <div class="course-card-image">
+                        <img src="images/ai-ml.jpg" alt="AI & Machine Learning">
+                        <div class="card-content">
+                            <h4 data-i18n="course_ai_title">🤖 Intelligence Artificielle & Machine Learning</h4>
+                            <p data-i18n="course_ai_desc">Devenez expert en IA et ML avec des projets réels</p>
+                            <div class="course-tech">
+                                <span class="tech-tag">Python</span>
+                                <span class="tech-tag">TensorFlow</span>
+                                <span class="tech-tag">PyTorch</span>
+                                <span class="tech-tag">Deep Learning</span>
+                                <span class="tech-tag">NLP</span>
+                                <span class="tech-tag">Computer Vision</span>
+                            </div>
+                            <div class="course-meta" data-i18n="course_ai_meta">Durée: 12 semaines • Niveau: Intermédiaire</div>
+                        </div>
+                    </div>
+
+                    <div class="course-card-image">
+                        <img src="images/cybersecurity.jpg" alt="Cybersecurity">
+                        <div class="card-content">
+                            <h4 data-i18n="course_cyber_title">🔒 Cybersécurité & Ethical Hacking</h4>
+                            <p data-i18n="course_cyber_desc">Protégez les systèmes et les réseaux contre les menaces</p>
+                            <div class="course-tech">
+                                <span class="tech-tag">Ethical Hacking</span>
+                                <span class="tech-tag">Network Security</span>
+                                <span class="tech-tag">Penetration Testing</span>
+                                <span class="tech-tag">OSCP Prep</span>
+                            </div>
+                            <div class="course-meta" data-i18n="course_cyber_meta">Durée: 12 semaines • Niveau: Avancé</div>
+                        </div>
+                    </div>
+
+                    <div class="course-card-image">
+                        <img src="images/fullstack.jpg" alt="Full Stack Development">
+                        <div class="card-content">
+                            <h4 data-i18n="course_fullstack_title">🌐 Développement Web Full Stack</h4>
+                            <p data-i18n="course_fullstack_desc">Créez des applications web complètes de A à Z</p>
+                            <div class="course-tech">
+                                <span class="tech-tag">React</span>
+                                <span class="tech-tag">Node.js</span>
+                                <span class="tech-tag">MongoDB</span>
+                                <span class="tech-tag">PostgreSQL</span>
+                                <span class="tech-tag">AWS</span>
+                                <span class="tech-tag">Docker</span>
+                                <span class="tech-tag">Kubernetes</span>
+                            </div>
+                            <div class="course-meta" data-i18n="course_fullstack_meta">Durée: 12 semaines • Niveau: Débutant à Avancé</div>
+                        </div>
+                    </div>
+
+                    <div class="course-card-image">
+                        <img src="images/iot.jpg" alt="IoT & Embedded Systems">
+                        <div class="card-content">
+                            <h4 data-i18n="course_iot_title">🔧 IoT & Systèmes Embarqués</h4>
+                            <p data-i18n="course_iot_desc">Construisez des objets connectés et systèmes intelligents</p>
+                            <div class="course-tech">
+                                <span class="tech-tag">Arduino</span>
+                                <span class="tech-tag">Raspberry Pi</span>
+                                <span class="tech-tag">ROS</span>
+                                <span class="tech-tag">Sensors</span>
+                                <span class="tech-tag">Automation</span>
+                                <span class="tech-tag">Smart Devices</span>
+                            </div>
+                            <div class="course-meta" data-i18n="course_iot_meta">Durée: 12 semaines • Niveau: Intermédiaire</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="features-grid">
+                    <div class="feature-item">
+                        <div class="feature-icon">👨‍🏫</div>
+                        <div>
+                            <h4 data-i18n="feature_teachers">Formateurs d'élite</h4>
+                            <p data-i18n="feature_teachers_desc">Enseignement par diplômés ESI/ESTIN avec expérience internationale</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">💼</div>
+                        <div>
+                            <h4 data-i18n="feature_portfolio">Portfolio professionnel</h4>
+                            <p data-i18n="feature_portfolio_desc">5+ projets réels pour votre portfolio GitHub</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">🎯</div>
+                        <div>
+                            <h4 data-i18n="feature_placement">Garantie placement</h4>
+                            <p data-i18n="feature_placement_desc">Placement garanti ou remboursement intégral</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">💳</div>
+                        <div>
+                            <h4 data-i18n="feature_payment">Paiement flexible</h4>
+                            <p data-i18n="feature_payment_desc">Paiement en plusieurs fois disponible</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="pricing-box">
+                    <h3 data-i18n="pricing_investment">Investissement</h3>
+                    <div class="price">175,000 DA</div>
+                    <p class="price-note" data-i18n="pricing_note">Ou 150,000 DA en une fois (réduction 15%)</p>
+                    <button class="btn-primary" onclick="scrollToSection('registration')" data-i18n="btn_register_now">
+                        Je m'inscris maintenant
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Germany Program -->
+    <section id="allemagne" style="background: linear-gradient(to bottom, var(--gray-50), white);">
+        <div class="section-header">
+            <h2 data-i18n="germany_title">🇩🇪 Programme Allemagne</h2>
+            <p data-i18n="germany_subtitle">Étudiez et Travaillez en Allemagne avec Salaire</p>
+        </div>
+
+        <img src="images/germany.jpg" alt="Germany Program" class="section-image">
+
+        <div class="department">
+            <div class="department-content">
+                <div class="features-grid">
+                    <div class="feature-item">
+                        <div class="feature-icon">📚</div>
+                        <div>
+                            <h4 data-i18n="germany_language">Formation linguistique complète</h4>
+                            <p data-i18n="germany_language_desc">6 mois A1-B2 avec focus visa professionnel et TestDaF<br>
+                            Cours quotidiens + Immersion culturelle</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">🏢</div>
+                        <div>
+                            <h4 data-i18n="germany_partners">Partenariats entreprises</h4>
+                            <p data-i18n="germany_partners_desc">50+ entreprises partenaires dans toute l'Allemagne<br>
+                            Secteurs: IT, Ingénierie, Santé, Hôtellerie</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">📋</div>
+                        <div>
+                            <h4 data-i18n="germany_visa">Accompagnement visa</h4>
+                            <p data-i18n="germany_visa_desc">Préparation complète du dossier et accompagnement ambassade<br>
+                            Taux de succès: 95%</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">🏠</div>
+                        <div>
+                            <h4 data-i18n="germany_support">Support installation</h4>
+                            <p data-i18n="germany_support_desc">Logement, compte bancaire, assurance, intégration<br>
+                            Support continu pendant 2 ans</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="pricing-box">
+                    <h3 data-i18n="germany_program">Programme Complet</h3>
+                    <div class="price" data-i18n="price_quote">Sur devis</div>
+                    <p class="price-note" data-i18n="germany_payment">Paiement échelonné possible sur 10 mois</p>
+                    <a href="./asu3.html"><button class="btn-primary" onclick="window.location.href='ausbildung.html'" data-i18n="btn_see_details">
+                    Voir tous les détails du programme
+                    </button></a>
+                    
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Languages Department -->
+    <section id="langues">
+        <div class="section-header">
+            <h2 data-i18n="languages_title">🌍 Formations Linguistiques</h2>
+            <p data-i18n="languages_subtitle">Maîtrisez les Langues pour Votre Avenir International</p>
+        </div>
+
+        <img src="images/languages.jpg" alt="Language Learning" class="section-image">
+
+        <div class="department">
+            <div class="department-content">
+                <div class="image-grid">
+                    <div class="image-grid-item">
+                        <img src="images/flags.jpg" alt="International Flags">
+                    </div>
+                    <div class="image-grid-item">
+                        <img src="images/classroom.jpg" alt="Language Classroom">
+                    </div>
+                </div>
+
+                <div class="courses-grid">
+                    <div class="course-card">
+                        <h4>🇩🇪 <span data-i18n="lang_german">Allemand</span></h4>
+                        <p data-i18n="lang_german_desc">Formation intensive avec préparation TestDaF et Goethe-Zertifikat</p>
+                        <div class="course-meta" data-i18n="lang_german_meta">4-6 mois par niveau • Classes de 8-12 étudiants</div>
+                    </div>
+
+                    <div class="course-card">
+                        <h4>🇬🇧 <span data-i18n="lang_english">Anglais</span></h4>
+                        <p data-i18n="lang_english_desc">Business English, IELTS/TOEFL, Communication professionnelle</p>
+                        <div class="course-meta" data-i18n="lang_english_meta">3-5 mois • Certifications internationales</div>
+                    </div>
+
+                    <div class="course-card">
+                        <h4>🇫🇷 <span data-i18n="lang_french">Français</span></h4>
+                        <p data-i18n="lang_french_desc">Français commercial, correspondance, négociation, DELF Pro</p>
+                        <div class="course-meta" data-i18n="lang_french_meta">3-4 mois • Accent sur le monde des affaires</div>
+                    </div>
+
+                    <div class="course-card">
+                        <h4>🇸🇦 <span data-i18n="lang_arabic">Arabe</span></h4>
+                        <p data-i18n="lang_arabic_desc">Arabe commercial pour les pays du Golfe, correspondance professionnelle</p>
+                        <div class="course-meta" data-i18n="lang_arabic_meta">3 mois • Focus marchés arabes</div>
+                    </div>
+                </div>
+
+                <div class="features-grid">
+                    <div class="feature-item">
+                        <div class="feature-icon">👨‍🏫</div>
+                        <div>
+                            <h4 data-i18n="lang_feature_teachers">Professeurs certifiés</h4>
+                            <p data-i18n="lang_feature_teachers_desc">Enseignants natifs et diplômés avec expérience internationale. Tous nos professeurs sont certifiés et utilisent des méthodes d'enseignement modernes et interactives.</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">📅</div>
+                        <div>
+                            <h4 data-i18n="lang_feature_schedule">Horaires flexibles</h4>
+                            <p data-i18n="lang_feature_schedule_desc">3 séances par semaine • Matériel pédagogique inclus</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">💰</div>
+                        <div>
+                            <h4 data-i18n="lang_feature_prices">Tarifs avantageux</h4>
+                            <p data-i18n="lang_feature_prices_desc">Réductions pour inscription à 2+ langues</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Kids Department -->
+    <section id="enfants" style="background: linear-gradient(to bottom, var(--gray-50), white);">
+        <div class="section-header">
+            <h2 data-i18n="kids_title">🤖 Technologies pour Enfants</h2>
+            <p data-i18n="kids_subtitle">Initiez Vos Enfants aux Technologies de Demain</p>
+        </div>
+
+        <img src="images/kids.jpg" alt="Kids Learning Technology" class="section-image">
+
+        <div class="department">
+            <div class="department-content">
+                <div class="image-grid">
+                    <div class="image-grid-item">
+                        <img src="images/kids-classroom.jpg" alt="Kids in Classroom">
+                    </div>
+                    <div class="image-grid-item">
+                        <img src="images/coding.jpg" alt="Kids Coding">
+                    </div>
+                </div>
+
+                <div class="courses-grid">
+                    <div class="course-card">
+                        <h4>🎮 <span data-i18n="kids_scratch_title">Programmation Scratch (8-12 ans)</span></h4>
+                        <p data-i18n="kids_scratch_desc">Introduction à la programmation avec Scratch, création de jeux et animations</p>
+                        <div class="course-meta" data-i18n="kids_scratch_meta">1 séance/semaine • Durée: 6 mois</div>
+                    </div>
+
+                    <div class="course-card">
+                        <h4>💻 <span data-i18n="kids_web_title">Web Design & Développement (12-16 ans)</span></h4>
+                        <p data-i18n="kids_web_desc">Création de sites web, design, projets personnalisés</p>
+                        <div class="course-meta" data-i18n="kids_web_meta">2 séances/semaine • Durée: 5 mois</div>
+                    </div>
+
+                    <div class="course-card">
+                        <h4>⚡ <span data-i18n="kids_camps_title">Camps Tech Spéciaux</span></h4>
+                        <p data-i18n="kids_camps_desc">Camps d'été et stages intensifs: Minecraft Coding, Impression 3D, Drones</p>
+                        <div class="course-meta" data-i18n="kids_camps_meta">1-2 semaines • Programmes spéciaux</div>
+                    </div>
+                </div>
+
+                <div class="pricing-box">
+                    <h3 data-i18n="kids_pricing_title">Tarifs Enfants</h3>
+                    <p class="price-note" data-i18n="kids_pricing_note">-20% pour le 2ème enfant • Kit robotique inclus</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Corporate Department -->
+    <section id="entreprise">
+        <div class="section-header">
+            <h2 data-i18n="corporate_title">🏢 Solutions Entreprise</h2>
+            <p data-i18n="corporate_subtitle">Formations Sur Mesure pour Votre Entreprise</p>
+        </div>
+
+        <img src="images/corporate.jpg" alt="Corporate Training" class="section-image">
+
+        <div class="department">
+            <div class="department-content">
+                <div class="courses-grid">
+                    <div class="course-card">
+                        <h4>💻 <span data-i18n="corp_tech_title">Formation Tech Équipes</span></h4>
+                        <p data-i18n="corp_tech_desc">Formation de vos équipes aux technologies émergentes: AI, Cloud, DevOps</p>
+                        <div class="course-meta" data-i18n="corp_tech_meta">Programmes personnalisés • Sur site ou en ligne</div>
+                    </div>
+
+                    <div class="course-card">
+                        <h4>🌐 <span data-i18n="corp_lang_title">Langues Professionnelles</span></h4>
+                        <p data-i18n="corp_lang_desc">Cours d'allemand, anglais, français pour vos employés</p>
+                        <div class="course-meta" data-i18n="corp_lang_meta">Sessions en entreprise • Horaires flexibles</div>
+                    </div>
+
+                    <div class="course-card">
+                        <h4>📊 <span data-i18n="corp_consulting_title">Consulting IT</span></h4>
+                        <p data-i18n="corp_consulting_desc">Audit IT, transformation digitale, stratégie technologique</p>
+                        <div class="course-meta" data-i18n="corp_consulting_meta">Accompagnement complet • ROI garanti</div>
+                    </div>
+
+                    <div class="course-card">
+                        <h4>👥 <span data-i18n="corp_recruit_title">Recrutement Tech</span></h4>
+                        <p data-i18n="corp_recruit_desc">Accès à notre réseau de talents formés et certifiés</p>
+                        <div class="course-meta" data-i18n="corp_recruit_meta">Matching précis • Garantie 6 mois</div>
+                    </div>
+                </div>
+
+                <div class="feature-item" style="max-width: 800px; margin: 2rem auto;">
+                    <div class="feature-icon">🤝</div>
+                    <div>
+                        <h4 data-i18n="corp_partners_title">Nos partenaires</h4>
+                        <p data-i18n="corp_partners_desc">Nous travaillons avec des PME et grandes entreprises dans divers secteurs: IT, industrie, services, santé. Plus de 30 entreprises nous font confiance pour former leurs équipes.</p>
+                    </div>
+                </div>
+
+                <div class="pricing-box">
+                    <h3 data-i18n="corp_pricing_title">Tarification Entreprise</h3>
+                    <p class="price-note" data-i18n="corp_pricing_note">Devis personnalisé selon vos besoins<br>
+                    Package groupe • Paiement échelonné possible</p>
+                    <button class="btn-primary" onclick="scrollToSection('registration')" data-i18n="btn_request_quote">
+                        Demander un devis
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Registration Section -->
+    <section id="registration" style="background: var(--gray-50);">
+        <div class="section-header">
+            <h2 data-i18n="reg_title">📝 Inscription</h2>
+            <p data-i18n="reg_subtitle">Réservez votre place dès aujourd'hui</p>
+        </div>
+
+        <div class="registration-form">
+            <div class="success-message" id="successMessage">
+                ✅ <span data-i18n="reg_success">Merci pour votre intérêt. Notre équipe vous contactera sous 24h.</span>
+            </div>
+
+            <form id="registrationForm" onsubmit="handleSubmit(event)">
+                <div class="form-group">
+                    <label for="name" data-i18n="form_name">Nom complet *</label>
+                    <input type="text" id="name" name="name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email" data-i18n="form_email">Email *</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="phone" data-i18n="form_phone">Téléphone *</label>
+                    <input type="tel" id="phone" name="phone" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="program" data-i18n="form_program">Programme souhaité *</label>
+                    <select id="program" name="program" required>
+                        <option value="" data-i18n="form_select">-- Sélectionnez --</option>
+                        <option value="ai" data-i18n="opt_ai">Intelligence Artificielle & ML</option>
+                        <option value="cyber" data-i18n="opt_cyber">Cybersécurité & Ethical Hacking</option>
+                        <option value="fullstack" data-i18n="opt_fullstack">Développement Web Full Stack</option>
+                        <option value="iot" data-i18n="opt_iot">IoT & Systèmes Embarqués</option>
+                        <option value="germany" data-i18n="opt_germany">Programme Allemagne</option>
+                        <option value="german" data-i18n="opt_german">Cours d'Allemand</option>
+                        <option value="english" data-i18n="opt_english">Cours d'Anglais</option>
+                        <option value="french" data-i18n="opt_french">Cours de Français</option>
+                        <option value="arabic" data-i18n="opt_arabic">Cours d'Arabe</option>
+                        <option value="kids" data-i18n="opt_kids">Programme Enfants</option>
+                        <option value="corporate" data-i18n="opt_corporate">Solutions Entreprise</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="level" data-i18n="form_level">Niveau actuel</label>
+                    <select id="level" name="level">
+                        <option value="" data-i18n="form_select">-- Sélectionnez --</option>
+                        <option value="beginner" data-i18n="opt_beginner">Débutant</option>
+                        <option value="intermediate" data-i18n="opt_intermediate">Intermédiaire</option>
+                        <option value="advanced" data-i18n="opt_advanced">Avancé</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="message" data-i18n="form_message">Message (optionnel)</label>
+                    <textarea id="message" name="message" rows="4"></textarea>
+                </div>
+
+                <button type="submit" class="btn-primary" style="width: 100%;" data-i18n="btn_submit">
+                    Envoyer ma demande
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+   <footer style="background: var(--gray-900); color: white; padding: 3rem 2rem; text-align: center;">
+        <div style="max-width: 1200px; margin: 0 auto;">
+            <h3 style="color: var(--primary-orange); margin-bottom: 1rem; font-size: 1.5rem;">Institut S Tech</h3>
+            <p style="margin-bottom: 2rem; color: var(--gray-200);">Your partner for excellence in tech training and Ausbildung programs in Germany</p>
+
+            <div style="display: flex; justify-content: center; gap: 2rem; margin: 2rem 0; flex-wrap: wrap;">
+                <a href="tel:+213663576171" style="color: var(--gray-200); text-decoration: none; display: flex; align-items: center; gap: 0.5rem; transition: color 0.3s;">
+                    <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+                    +213 663 576 171 (WhatsApp)
+                </a>
+                <a href="mailto:stechinstitut@gmail.com" style="color: var(--gray-200); text-decoration: none; display: flex; align-items: center; gap: 0.5rem; transition: color 0.3s;">
+                    <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+                    stechinstitut@gmail.com
+                </a>
+                <a href="https://web.facebook.com/profile.php?id=61574602074643" target="_blank" style="color: var(--gray-200); text-decoration: none; display: flex; align-items: center; gap: 0.5rem; transition: color 0.3s;">
+                    <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+                    Facebook
+                </a>
+                <a href="https://www.instagram.com/s_tech_institute/" target="_blank" style="color: var(--gray-200); text-decoration: none; display: flex; align-items: center; gap: 0.5rem; transition: color 0.3s;">
+                    <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+                    Instagram
+                </a>
+            </div>
+
+            <p style="margin-top: 2rem; color: var(--gray-600);">
+                © 2026 Institut S Tech. All rights reserved.
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // Translations
+        const translations = {
+            fr: {
+                page_title: "Institut S Tech - Tlemcen | Formation Tech, Langues, Allemagne & Enfants",
+                nav_home: "Accueil",
+                nav_tech: "Formation Tech",
+                 nav_germany : "Étudier en Allemagne",
+                nav_langues: "Langues",
+                nav_enfants: "Enfants",
+                nav_entreprise: "Entreprise",
+                nav_inscription: "Inscription",
+                hero_badge: "Votre Avenir Commence Ici",
+                hero_title: "Choisissez votre parcours vers le succès",
+                hero_subtitle: "Formation tech intensive, préparation Allemagne, cours de langues internationales, technologies pour enfants et solutions entreprise - tout sous un même toit à Tlemcen",
+                hero_card_tech: "Devenez Expert Tech en 3 Mois",
+                hero_card_germany: "Étudiez et Travaillez en Allemagne",
+                hero_card_languages: "Maîtrisez les Langues Internationales",
+                hero_card_kids: "Technologies pour Enfants 8-16 ans",
+                hero_card_corporate: "Formations Sur Mesure",
+                hero_cta: "Réservez votre place dès aujourd'hui",
+                tech_title: "🚀 Formation Tech Intensive",
+                tech_subtitle: "Bootcamps de 12 semaines pour devenir développeur professionnel",
+                course_ai_title: "Intelligence Artificielle & Machine Learning",
+                course_ai_desc: "Devenez expert en IA et ML avec des projets réels",
+                course_ai_meta: "Durée: 12 semaines • Niveau: Intermédiaire",
+                course_cyber_title: "Cybersécurité & Ethical Hacking",
+                course_cyber_desc: "Protégez les systèmes et les réseaux contre les menaces",
+                course_cyber_meta: "Durée: 12 semaines • Niveau: Avancé",
+                course_fullstack_title: "Développement Web Full Stack",
+                course_fullstack_desc: "Créez des applications web complètes de A à Z",
+                course_fullstack_meta: "Durée: 12 semaines • Niveau: Débutant à Avancé",
+                course_iot_title: "IoT & Systèmes Embarqués",
+                course_iot_desc: "Construisez des objets connectés et systèmes intelligents",
+                course_iot_meta: "Durée: 12 semaines • Niveau: Intermédiaire",
+                feature_teachers: "Formateurs d'élite",
+                feature_teachers_desc: "Enseignement par diplômés ESI/ESTIN avec expérience internationale",
+                feature_portfolio: "Portfolio professionnel",
+                feature_portfolio_desc: "5+ projets réels pour votre portfolio GitHub",
+                feature_placement: "Garantie placement",
+                feature_placement_desc: "Placement garanti ou remboursement intégral",
+                feature_payment: "Paiement flexible",
+                feature_payment_desc: "Paiement en plusieurs fois disponible",
+                pricing_investment: "Investissement",
+                pricing_note: "Ou 150,000 DA en une fois (réduction 15%)",
+                btn_register_now: "Je m'inscris maintenant",
+                germany_title: "🇩🇪 Programme Allemagne",
+                germany_subtitle: "Étudiez et Travaillez en Allemagne avec Salaire",
+                germany_language: "Formation linguistique complète",
+                germany_language_desc: "6 mois A1-B2 avec focus visa professionnel et TestDaF\nCours quotidiens + Immersion culturelle",
+                germany_partners: "Partenariats entreprises",
+                germany_partners_desc: "50+ entreprises partenaires dans toute l'Allemagne\nSecteurs: IT, Ingénierie, Santé, Hôtellerie",
+                germany_visa: "Accompagnement visa",
+                germany_visa_desc: "Préparation complète du dossier et accompagnement ambassade\nTaux de succès: 95%",
+                germany_support: "Support installation",
+                germany_support_desc: "Logement, compte bancaire, assurance, intégration\nSupport continu pendant 2 ans",
+                germany_program: "Programme Complet",
+                price_quote: "Sur devis",
+                germany_payment: "Paiement échelonné possible sur 10 mois",
+                btn_see_details: "Voir tous les détails du programme",
+                languages_title: "🌍 Formations Linguistiques",
+                languages_subtitle: "Maîtrisez les Langues pour Votre Avenir International",
+                lang_german: "Allemand",
+                lang_german_desc: "Formation intensive avec préparation TestDaF et Goethe-Zertifikat",
+                lang_german_meta: "4-6 mois par niveau • Classes de 8-12 étudiants",
+                lang_english: "Anglais",
+                lang_english_desc: "Business English, IELTS/TOEFL, Communication professionnelle",
+                lang_english_meta: "3-5 mois • Certifications internationales",
+                lang_french: "Français",
+                lang_french_desc: "Français commercial, correspondance, négociation, DELF Pro",
+                lang_french_meta: "3-4 mois • Accent sur le monde des affaires",
+                lang_arabic: "Arabe",
+                lang_arabic_desc: "Arabe commercial pour les pays du Golfe, correspondance professionnelle",
+                lang_arabic_meta: "3 mois • Focus marchés arabes",
+                lang_feature_teachers: "Professeurs certifiés",
+                lang_feature_teachers_desc: "Enseignants natifs et diplômés avec expérience internationale. Tous nos professeurs sont certifiés et utilisent des méthodes d'enseignement modernes et interactives.",
+                lang_feature_schedule: "Horaires flexibles",
+                lang_feature_schedule_desc: "3 séances par semaine • Matériel pédagogique inclus",
+                lang_feature_prices: "Tarifs avantageux",
+                lang_feature_prices_desc: "Réductions pour inscription à 2+ langues",
+                kids_title: "🤖 Technologies pour Enfants",
+                kids_subtitle: "Initiez Vos Enfants aux Technologies de Demain",
+                kids_scratch_title: "Programmation Scratch (8-12 ans)",
+                kids_scratch_desc: "Introduction à la programmation avec Scratch, création de jeux et animations",
+                kids_scratch_meta: "1 séance/semaine • Durée: 6 mois",
+                kids_web_title: "Web Design & Développement (12-16 ans)",
+                kids_web_desc: "Création de sites web, design, projets personnalisés",
+                kids_web_meta: "2 séances/semaine • Durée: 5 mois",
+                kids_camps_title: "Camps Tech Spéciaux",
+                kids_camps_desc: "Camps d'été et stages intensifs: Minecraft Coding, Impression 3D, Drones",
+                kids_camps_meta: "1-2 semaines • Programmes spéciaux",
+                kids_pricing_title: "Tarifs Enfants",
+                kids_pricing_note: "-20% pour le 2ème enfant • Kit robotique inclus",
+                corporate_title: "🏢 Solutions Entreprise",
+                corporate_subtitle: "Formations Sur Mesure pour Votre Entreprise",
+                corp_tech_title: "Formation Tech Équipes",
+                corp_tech_desc: "Formation de vos équipes aux technologies émergentes: AI, Cloud, DevOps",
+                corp_tech_meta: "Programmes personnalisés • Sur site ou en ligne",
+                corp_lang_title: "Langues Professionnelles",
+                corp_lang_desc: "Cours d'allemand, anglais, français pour vos employés",
+                corp_lang_meta: "Sessions en entreprise • Horaires flexibles",
+                corp_consulting_title: "Consulting IT",
+                corp_consulting_desc: "Audit IT, transformation digitale, stratégie technologique",
+                corp_consulting_meta: "Accompagnement complet • ROI garanti",
+                corp_recruit_title: "Recrutement Tech",
+                corp_recruit_desc: "Accès à notre réseau de talents formés et certifiés",
+                corp_recruit_meta: "Matching précis • Garantie 6 mois",
+                corp_partners_title: "Nos partenaires",
+                corp_partners_desc: "Nous travaillons avec des PME et grandes entreprises dans divers secteurs: IT, industrie, services, santé. Plus de 30 entreprises nous font confiance pour former leurs équipes.",
+                corp_pricing_title: "Tarification Entreprise",
+                corp_pricing_note: "Devis personnalisé selon vos besoins\nPackage groupe • Paiement échelonné possible",
+                btn_request_quote: "Demander un devis",
+                reg_title: "📝 Inscription",
+                reg_subtitle: "Réservez votre place dès aujourd'hui",
+                reg_success: "Merci pour votre intérêt. Notre équipe vous contactera sous 24h.",
+                form_name: "Nom complet *",
+                form_email: "Email *",
+                form_phone: "Téléphone *",
+                form_program: "Programme souhaité *",
+                form_select: "-- Sélectionnez --",
+                opt_ai: "Intelligence Artificielle & ML",
+                opt_cyber: "Cybersécurité & Ethical Hacking",
+                opt_fullstack: "Développement Web Full Stack",
+                opt_iot: "IoT & Systèmes Embarqués",
+                opt_germany: "Programme Allemagne",
+                opt_german: "Cours d'Allemand",
+                opt_english: "Cours d'Anglais",
+                opt_french: "Cours de Français",
+                opt_arabic: "Cours d'Arabe",
+                opt_kids: "Programme Enfants",
+                opt_corporate: "Solutions Entreprise",
+                form_level: "Niveau actuel",
+                opt_beginner: "Débutant",
+                opt_intermediate: "Intermédiaire",
+                opt_advanced: "Avancé",
+                form_message: "Message (optionnel)",
+                btn_submit: "Envoyer ma demande",
+                footer_tagline: "Votre partenaire pour l'excellence en formation tech et langues à Tlemcen",
+                footer_copyright: "© 2026 Institut S Tech. Tous droits réservés."
+            },
+            en: {
+                page_title: "Institut S Tech - Tlemcen | Tech Training, Languages, Germany & Kids",
+                nav_home: "Home",
+                nav_tech: "Tech Training",
+                nav_langues: "Languages",
+                nav_germany : "Study in Gemrany",
+                nav_enfants: "Kids",
+                nav_entreprise: "Business",
+                nav_inscription: "Register",
+                hero_badge: "Your Future Starts Here",
+                hero_title: "Choose Your Path to Success",
+                hero_subtitle: "Intensive tech training, Germany preparation, international language courses, technology for kids and business solutions - all under one roof in Tlemcen",
+                hero_card_tech: "Become a Tech Expert in 3 Months",
+                hero_card_germany: "Study and Work in Germany",
+                hero_card_languages: "Master International Languages",
+                hero_card_kids: "Technology for Kids 8-16 years",
+                hero_card_corporate: "Customized Training",
+                hero_cta: "Reserve your place today",
+                tech_title: "🚀 Intensive Tech Training",
+                tech_subtitle: "12-week bootcamps to become a professional developer",
+                course_ai_title: "Artificial Intelligence & Machine Learning",
+                course_ai_desc: "Become an AI and ML expert with real projects",
+                course_ai_meta: "Duration: 12 weeks • Level: Intermediate",
+                course_cyber_title: "Cybersecurity & Ethical Hacking",
+                course_cyber_desc: "Protect systems and networks against threats",
+                course_cyber_meta: "Duration: 12 weeks • Level: Advanced",
+                course_fullstack_title: "Full Stack Web Development",
+                course_fullstack_desc: "Create complete web applications from A to Z",
+                course_fullstack_meta: "Duration: 12 weeks • Level: Beginner to Advanced",
+                course_iot_title: "IoT & Embedded Systems",
+                course_iot_desc: "Build connected objects and smart systems",
+                course_iot_meta: "Duration: 12 weeks • Level: Intermediate",
+                feature_teachers: "Elite Trainers",
+                feature_teachers_desc: "Teaching by ESI/ESTIN graduates with international experience",
+                feature_portfolio: "Professional Portfolio",
+                feature_portfolio_desc: "5+ real projects for your GitHub portfolio",
+                feature_placement: "Job Placement Guarantee",
+                feature_placement_desc: "Guaranteed placement or full refund",
+                feature_payment: "Flexible Payment",
+                feature_payment_desc: "Installment payment available",
+                pricing_investment: "Investment",
+                pricing_note: "Or 150,000 DA upfront (15% discount)",
+                btn_register_now: "Register Now",
+                germany_title: "🇩🇪 Germany Program",
+                germany_subtitle: "Study and Work in Germany with Salary",
+                germany_language: "Complete Language Training",
+                germany_language_desc: "6 months A1-B2 with professional visa focus and TestDaF\nDaily classes + Cultural immersion",
+                germany_partners: "Company Partnerships",
+                germany_partners_desc: "50+ partner companies across Germany\nSectors: IT, Engineering, Healthcare, Hospitality",
+                germany_visa: "Visa Support",
+                germany_visa_desc: "Complete file preparation and embassy support\nSuccess rate: 95%",
+                germany_support: "Settlement Support",
+                germany_support_desc: "Housing, bank account, insurance, integration\nContinuous support for 2 years",
+                germany_program: "Complete Program",
+                price_quote: "Quote on request",
+                germany_payment: "Installment payment possible over 10 months",
+                btn_see_details: "See all program details",
+                languages_title: "🌍 Language Training",
+                languages_subtitle: "Master Languages for Your International Future",
+                lang_german: "German",
+                lang_german_desc: "Intensive training with TestDaF and Goethe-Zertifikat preparation",
+                lang_german_meta: "4-6 months per level • Classes of 8-12 students",
+                lang_english: "English",
+                lang_english_desc: "Business English, IELTS/TOEFL, Professional communication",
+                lang_english_meta: "3-5 months • International certifications",
+                lang_french: "French",
+                lang_french_desc: "Business French, correspondence, negotiation, DELF Pro",
+                lang_french_meta: "3-4 months • Focus on business world",
+                lang_arabic: "Arabic",
+                lang_arabic_desc: "Business Arabic for Gulf countries, professional correspondence",
+                lang_arabic_meta: "3 months • Focus on Arab markets",
+                lang_feature_teachers: "Certified Teachers",
+                lang_feature_teachers_desc: "Native and graduate teachers with international experience. All our teachers are certified and use modern and interactive teaching methods.",
+                lang_feature_schedule: "Flexible Schedule",
+                lang_feature_schedule_desc: "3 sessions per week • Teaching materials included",
+                lang_feature_prices: "Advantageous Rates",
+                lang_feature_prices_desc: "Discounts for registration to 2+ languages",
+                kids_title: "🤖 Technology for Kids",
+                kids_subtitle: "Introduce Your Children to Tomorrow's Technologies",
+                kids_scratch_title: "Scratch Programming (8-12 years)",
+                kids_scratch_desc: "Introduction to programming with Scratch, creating games and animations",
+                kids_scratch_meta: "1 session/week • Duration: 6 months",
+                kids_web_title: "Web Design & Development (12-16 years)",
+                kids_web_desc: "Website creation, design, personalized projects",
+                kids_web_meta: "2 sessions/week • Duration: 5 months",
+                kids_camps_title: "Special Tech Camps",
+                kids_camps_desc: "Summer camps and intensive workshops: Minecraft Coding, 3D Printing, Drones",
+                kids_camps_meta: "1-2 weeks • Special programs",
+                kids_pricing_title: "Kids Rates",
+                kids_pricing_note: "-20% for 2nd child • Robotics kit included",
+                corporate_title: "🏢 Business Solutions",
+                corporate_subtitle: "Customized Training for Your Company",
+                corp_tech_title: "Tech Team Training",
+                corp_tech_desc: "Train your teams in emerging technologies: AI, Cloud, DevOps",
+                corp_tech_meta: "Customized programs • On-site or online",
+                corp_lang_title: "Professional Languages",
+                corp_lang_desc: "German, English, French courses for your employees",
+                corp_lang_meta: "In-company sessions • Flexible hours",
+                corp_consulting_title: "IT Consulting",
+                corp_consulting_desc: "IT audit, digital transformation, technology strategy",
+                corp_consulting_meta: "Complete support • Guaranteed ROI",
+                corp_recruit_title: "Tech Recruitment",
+                corp_recruit_desc: "Access to our network of trained and certified talents",
+                corp_recruit_meta: "Precise matching • 6-month guarantee",
+                corp_partners_title: "Our Partners",
+                corp_partners_desc: "We work with SMEs and large companies in various sectors: IT, industry, services, healthcare. More than 30 companies trust us to train their teams.",
+                corp_pricing_title: "Business Pricing",
+                corp_pricing_note: "Custom quote according to your needs\nGroup package • Installment payment possible",
+                btn_request_quote: "Request a Quote",
+                reg_title: "📝 Registration",
+                reg_subtitle: "Reserve your place today",
+                reg_success: "Thank you for your interest. Our team will contact you within 24 hours.",
+                form_name: "Full Name *",
+                form_email: "Email *",
+                form_phone: "Phone *",
+                form_program: "Desired Program *",
+                form_select: "-- Select --",
+                opt_ai: "Artificial Intelligence & ML",
+                opt_cyber: "Cybersecurity & Ethical Hacking",
+                opt_fullstack: "Full Stack Web Development",
+                opt_iot: "IoT & Embedded Systems",
+                opt_germany: "Germany Program",
+                opt_german: "German Course",
+                opt_english: "English Course",
+                opt_french: "French Course",
+                opt_arabic: "Arabic Course",
+                opt_kids: "Kids Program",
+                opt_corporate: "Business Solutions",
+                form_level: "Current Level",
+                opt_beginner: "Beginner",
+                opt_intermediate: "Intermediate",
+                opt_advanced: "Advanced",
+                form_message: "Message (optional)",
+                btn_submit: "Send my request",
+                footer_tagline: "Your partner for excellence in tech training and languages in Tlemcen",
+                footer_copyright: "© 2026 Institut S Tech. All rights reserved."
+            },
+            de: {
+                page_title: "Institut S Tech - Tlemcen | Tech-Ausbildung, Sprachen, Deutschland & Kinder",
+                nav_home: "Startseite",
+                nav_tech: "Tech-Ausbildung",
+                nav_langues: "Sprachen",
+                nav_enfants: "Kinder",
+                 nav_germany : "Studium in Deutschland",
+                nav_entreprise: "Unternehmen",
+                nav_inscription: "Anmeldung",
+                hero_badge: "Ihre Zukunft beginnt hier",
+                hero_title: "Wählen Sie Ihren Weg zum Erfolg",
+                hero_subtitle: "Intensive Tech-Ausbildung, Deutschland-Vorbereitung, internationale Sprachkurse, Technologie für Kinder und Unternehmenslösungen - alles unter einem Dach in Tlemcen",
+                hero_card_tech: "Werden Sie Tech-Experte in 3 Monaten",
+                hero_card_germany: "Studieren und Arbeiten in Deutschland",
+                hero_card_languages: "Beherrschen Sie internationale Sprachen",
+                hero_card_kids: "Technologie für Kinder 8-16 Jahre",
+                hero_card_corporate: "Maßgeschneiderte Schulungen",
+                hero_cta: "Reservieren Sie Ihren Platz noch heute",
+                tech_title: "🚀 Intensive Tech-Ausbildung",
+                tech_subtitle: "12-Wochen-Bootcamps zum professionellen Entwickler",
+                course_ai_title: "Künstliche Intelligenz & Machine Learning",
+                course_ai_desc: "Werden Sie KI- und ML-Experte mit echten Projekten",
+                course_ai_meta: "Dauer: 12 Wochen • Niveau: Mittelstufe",
+                course_cyber_title: "Cybersicherheit & Ethical Hacking",
+                course_cyber_desc: "Schützen Sie Systeme und Netzwerke vor Bedrohungen",
+                course_cyber_meta: "Dauer: 12 Wochen • Niveau: Fortgeschritten",
+                course_fullstack_title: "Full Stack Webentwicklung",
+                course_fullstack_desc: "Erstellen Sie komplette Webanwendungen von A bis Z",
+                course_fullstack_meta: "Dauer: 12 Wochen • Niveau: Anfänger bis Fortgeschritten",
+                course_iot_title: "IoT & Eingebettete Systeme",
+                course_iot_desc: "Bauen Sie vernetzte Objekte und intelligente Systeme",
+                course_iot_meta: "Dauer: 12 Wochen • Niveau: Mittelstufe",
+                feature_teachers: "Elite-Trainer",
+                feature_teachers_desc: "Unterricht durch ESI/ESTIN-Absolventen mit internationaler Erfahrung",
+                feature_portfolio: "Professionelles Portfolio",
+                feature_portfolio_desc: "5+ echte Projekte für Ihr GitHub-Portfolio",
+                feature_placement: "Jobvermittlungsgarantie",
+                feature_placement_desc: "Garantierte Vermittlung oder volle Rückerstattung",
+                feature_payment: "Flexible Zahlung",
+                feature_payment_desc: "Ratenzahlung verfügbar",
+                pricing_investment: "Investition",
+                pricing_note: "Oder 150.000 DA auf einmal (15% Rabatt)",
+                btn_register_now: "Jetzt anmelden",
+                germany_title: "🇩🇪 Deutschland-Programm",
+                germany_subtitle: "Studieren und Arbeiten in Deutschland mit Gehalt",
+                germany_language: "Komplette Sprachausbildung",
+                germany_language_desc: "6 Monate A1-B2 mit Fokus auf Berufsvisum und TestDaF\nTäglicher Unterricht + Kulturelle Immersion",
+                germany_partners: "Unternehmenspartnerschaften",
+                germany_partners_desc: "50+ Partnerunternehmen in ganz Deutschland\nBereiche: IT, Ingenieurwesen, Gesundheit, Gastgewerbe",
+                germany_visa: "Visum-Unterstützung",
+                germany_visa_desc: "Vollständige Unterlagenvorbereitung und Botschaftsbegleitung\nErfolgsquote: 95%",
+                germany_support: "Ansiedlungsunterstützung",
+                germany_support_desc: "Wohnung, Bankkonto, Versicherung, Integration\nKontinuierliche Unterstützung für 2 Jahre",
+                germany_program: "Komplettes Programm",
+                price_quote: "Auf Anfrage",
+                germany_payment: "Ratenzahlung über 10 Monate möglich",
+                btn_see_details: "Alle Programmdetails ansehen",
+                languages_title: "🌍 Sprachausbildung",
+                languages_subtitle: "Beherrschen Sie Sprachen für Ihre internationale Zukunft",
+                lang_german: "Deutsch",
+                lang_german_desc: "Intensivausbildung mit TestDaF- und Goethe-Zertifikat-Vorbereitung",
+                lang_german_meta: "4-6 Monate pro Niveau • Klassen mit 8-12 Schülern",
+                lang_english: "Englisch",
+                lang_english_desc: "Business English, IELTS/TOEFL, Professionelle Kommunikation",
+                lang_english_meta: "3-5 Monate • Internationale Zertifizierungen",
+                lang_french: "Französisch",
+                lang_french_desc: "Geschäftsfranzösisch, Korrespondenz, Verhandlung, DELF Pro",
+                lang_french_meta: "3-4 Monate • Fokus auf Geschäftswelt",
+                lang_arabic: "Arabisch",
+                lang_arabic_desc: "Geschäftsarabisch für Golfstaaten, professionelle Korrespondenz",
+                lang_arabic_meta: "3 Monate • Fokus auf arabische Märkte",
+                lang_feature_teachers: "Zertifizierte Lehrer",
+                lang_feature_teachers_desc: "Muttersprachler und diplomierte Lehrer mit internationaler Erfahrung. Alle unsere Lehrer sind zertifiziert und verwenden moderne und interaktive Lehrmethoden.",
+                lang_feature_schedule: "Flexibler Zeitplan",
+                lang_feature_schedule_desc: "3 Sitzungen pro Woche • Lehrmaterial inklusive",
+                lang_feature_prices: "Vorteilhafte Preise",
+                lang_feature_prices_desc: "Rabatte für Anmeldung zu 2+ Sprachen",
+                kids_title: "🤖 Technologie für Kinder",
+                kids_subtitle: "Führen Sie Ihre Kinder in die Technologien von morgen ein",
+                kids_scratch_title: "Scratch-Programmierung (8-12 Jahre)",
+                kids_scratch_desc: "Einführung in die Programmierung mit Scratch, Erstellung von Spielen und Animationen",
+                kids_scratch_meta: "1 Sitzung/Woche • Dauer: 6 Monate",
+                kids_web_title: "Webdesign & Entwicklung (12-16 Jahre)",
+                kids_web_desc: "Website-Erstellung, Design, personalisierte Projekte",
+                kids_web_meta: "2 Sitzungen/Woche • Dauer: 5 Monate",
+                kids_camps_title: "Spezielle Tech-Camps",
+                kids_camps_desc: "Sommercamps und Intensivworkshops: Minecraft Coding, 3D-Druck, Drohnen",
+                kids_camps_meta: "1-2 Wochen • Spezialprogramme",
+                kids_pricing_title: "Kinderpreise",
+                kids_pricing_note: "-20% für das 2. Kind • Robotik-Kit inklusive",
+                corporate_title: "🏢 Unternehmenslösungen",
+                corporate_subtitle: "Maßgeschneiderte Schulungen für Ihr Unternehmen",
+                corp_tech_title: "Tech-Team-Schulung",
+                corp_tech_desc: "Schulen Sie Ihre Teams in aufkommenden Technologien: KI, Cloud, DevOps",
+                corp_tech_meta: "Maßgeschneiderte Programme • Vor Ort oder Online",
+                corp_lang_title: "Berufssprachen",
+                corp_lang_desc: "Deutsch-, Englisch-, Französischkurse für Ihre Mitarbeiter",
+                corp_lang_meta: "Unternehmenssitzungen • Flexible Zeiten",
+                corp_consulting_title: "IT-Beratung",
+                corp_consulting_desc: "IT-Audit, digitale Transformation, Technologiestrategie",
+                corp_consulting_meta: "Komplette Begleitung • Garantierter ROI",
+                corp_recruit_title: "Tech-Rekrutierung",
+                corp_recruit_desc: "Zugang zu unserem Netzwerk ausgebildeter und zertifizierter Talente",
+                corp_recruit_meta: "Präzise Zuordnung • 6-Monats-Garantie",
+                corp_partners_title: "Unsere Partner",
+                corp_partners_desc: "Wir arbeiten mit KMU und Großunternehmen in verschiedenen Bereichen: IT, Industrie, Dienstleistungen, Gesundheit. Mehr als 30 Unternehmen vertrauen uns, um ihre Teams auszubilden.",
+                corp_pricing_title: "Unternehmenspreise",
+                corp_pricing_note: "Individuelles Angebot nach Ihren Bedürfnissen\nGruppenpaket • Ratenzahlung möglich",
+                btn_request_quote: "Angebot anfordern",
+                reg_title: "📝 Anmeldung",
+                reg_subtitle: "Reservieren Sie Ihren Platz noch heute",
+                reg_success: "Vielen Dank für Ihr Interesse. Unser Team wird Sie innerhalb von 24 Stunden kontaktieren.",
+                form_name: "Vollständiger Name *",
+                form_email: "E-Mail *",
+                form_phone: "Telefon *",
+                form_program: "Gewünschtes Programm *",
+                form_select: "-- Auswählen --",
+                opt_ai: "Künstliche Intelligenz & ML",
+                opt_cyber: "Cybersicherheit & Ethical Hacking",
+                opt_fullstack: "Full Stack Webentwicklung",
+                opt_iot: "IoT & Eingebettete Systeme",
+                opt_germany: "Deutschland-Programm",
+                opt_german: "Deutschkurs",
+                opt_english: "Englischkurs",
+                opt_french: "Französischkurs",
+                opt_arabic: "Arabischkurs",
+                opt_kids: "Kinderprogramm",
+                opt_corporate: "Unternehmenslösungen",
+                form_level: "Aktuelles Niveau",
+                opt_beginner: "Anfänger",
+                opt_intermediate: "Mittelstufe",
+                opt_advanced: "Fortgeschritten",
+                form_message: "Nachricht (optional)",
+                btn_submit: "Meine Anfrage senden",
+                footer_tagline: "Ihr Partner für Exzellenz in Tech-Ausbildung und Sprachen in Tlemcen",
+                footer_copyright: "© 2026 Institut S Tech. Alle Rechte vorbehalten."
+            }
+        };
+
+        // Current language
+        let currentLang = 'fr';
+
+        // Change language function
+        function changeLanguage(lang) {
+            currentLang = lang;
+            
+            // Update active button
+            document.querySelectorAll('.language-btn').forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.dataset.lang === lang) {
+                    btn.classList.add('active');
+                }
+            });
+            
+            // Update HTML lang attribute
+            document.documentElement.lang = lang;
+            
+            // Update all elements with data-i18n attribute
+            document.querySelectorAll('[data-i18n]').forEach(element => {
+                const key = element.dataset.i18n;
+                if (translations[lang] && translations[lang][key]) {
+                    // Handle newlines in text
+                    const text = translations[lang][key].replace(/\n/g, '<br>');
+                    
+                    // Check if element has child elements (like icons)
+                    if (element.querySelector('span')) {
+                        // Find the span with text content and update it
+                        const textSpan = element.querySelector('span[data-i18n]');
+                        if (textSpan) {
+                            textSpan.innerHTML = text;
+                        } else {
+                            // Update only text nodes, preserve child elements
+                            const childNodes = Array.from(element.childNodes);
+                            childNodes.forEach(node => {
+                                if (node.nodeType === Node.TEXT_NODE && node.textContent.trim()) {
+                                    node.textContent = ' ' + translations[lang][key] + ' ';
+                                }
+                            });
+                        }
+                    } else {
+                        element.innerHTML = text;
+                    }
+                }
+            });
+            
+            // Update select options
+            updateSelectOptions(lang);
+            
+            // Save preference
+            localStorage.setItem('preferredLanguage', lang);
+        }
+
+        // Update select options
+        function updateSelectOptions(lang) {
+            const programSelect = document.getElementById('program');
+            const levelSelect = document.getElementById('level');
+            
+            if (programSelect) {
+                const options = programSelect.querySelectorAll('option');
+                options.forEach(option => {
+                    const key = option.dataset.i18n;
+                    if (key && translations[lang][key]) {
+                        option.textContent = translations[lang][key];
+                    }
+                });
+            }
+            
+            if (levelSelect) {
+                const options = levelSelect.querySelectorAll('option');
+                options.forEach(option => {
+                    const key = option.dataset.i18n;
+                    if (key && translations[lang][key]) {
+                        option.textContent = translations[lang][key];
+                    }
+                });
+            }
+        }
+
+        // Load saved language preference
+        document.addEventListener('DOMContentLoaded', function() {
+            const savedLang = localStorage.getItem('preferredLanguage');
+            if (savedLang && savedLang !== 'fr') {
+                changeLanguage(savedLang);
+            }
+        });
+
+        // Scroll progress bar
+        window.addEventListener('scroll', function() {
+            const scrollProgress = document.getElementById('scrollProgress');
+            const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+            const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrollPercentage = (scrollTop / scrollHeight) * 100;
+            scrollProgress.style.width = scrollPercentage + '%';
+
+            // Show/hide scroll to top button
+            const scrollButton = document.getElementById('scrollToTop');
+            if (scrollTop > 300) {
+                scrollButton.classList.add('visible');
+            } else {
+                scrollButton.classList.remove('visible');
+            }
+        });
+
+        // Scroll to section
+        function scrollToSection(sectionId) {
+            const section = document.getElementById(sectionId);
+            if (section) {
+                const navHeight = document.getElementById('mainNav').offsetHeight;
+                const targetPosition = section.offsetTop - navHeight;
+                
+                window.scrollTo({
+                    top: targetPosition,
+                    behavior: 'smooth'
+                });
+            }
+        }
+
+        // Scroll to top
+        function scrollToTop() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        }
+
+        // Handle form submission
+        function handleSubmit(event) {
+            event.preventDefault();
+            
+            // Show success message
+            const successMessage = document.getElementById('successMessage');
+            successMessage.classList.add('show');
+            
+            // Reset form
+            document.getElementById('registrationForm').reset();
+            
+            // Hide message after 5 seconds
+            setTimeout(() => {
+                successMessage.classList.remove('show');
+            }, 5000);
+            
+            // Scroll to success message
+            successMessage.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        // Mobile menu toggle
+        function toggleMobileMenu() {
+            const navLinks = document.querySelector('.nav-links');
+            navLinks.style.display = navLinks.style.display === 'flex' ? 'none' : 'flex';
+            navLinks.style.position = 'absolute';
+            navLinks.style.top = '100%';
+            navLinks.style.left = '0';
+            navLinks.style.right = '0';
+            navLinks.style.flexDirection = 'column';
+            navLinks.style.background = 'white';
+            navLinks.style.padding = '1rem';
+            navLinks.style.boxShadow = '0 4px 10px rgba(0,0,0,0.1)';
+        }
+
+        // Active nav link on scroll
+        window.addEventListener('scroll', function() {
+            const sections = document.querySelectorAll('section[id]');
+            const navLinks = document.querySelectorAll('.nav-links a');
+            
+            let current = '';
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (pageYOffset >= (sectionTop - 200)) {
+                    current = section.getAttribute('id');
+                }
+            });
+            
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('onclick') && link.getAttribute('onclick').includes(current)) {
+                    link.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
